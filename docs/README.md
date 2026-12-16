@@ -11,6 +11,7 @@
 | 序号 | 文档 | 主题 | 关键源码 |
 | ---- | ---- | ---- | -------- |
 | 00 | [00-boot.md](./00-boot.md) | 内核启动协议(bootloader/固件与内核的接口契约,跨架构对照) | `arch/x86/boot/header.S`、`arch/arm64/kernel/head.S`、`arch/arm/boot/compressed/head.S`、`arch/riscv/kernel/head.S`、`drivers/firmware/efi/libstub/` |
+| 01 | [01-build.md](./01-build.md) | 内核构建系统(Kconfig + Kbuild,递归 make 与增量编译) | `Makefile`、`Kbuild`、`scripts/Makefile.build`、`scripts/Kbuild.include`、`scripts/kconfig/` |
 
 ## 架构相关
 
