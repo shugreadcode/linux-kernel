@@ -1,0 +1,24 @@
+# Linux 内核源码阅读文档
+
+> 内核版本:v7.3.9(以根目录 `Makefile` 中的 `VERSION`/`PATCHLEVEL`/`SUBLEVEL` 为准)
+
+本目录是 Linux 内核源码阅读笔记:只产出文档,不修改内核源码;所有结论以当前源码树为准。
+
+## 通用主题
+
+通用主题文档(跨架构的机制,如启动、内存管理、调度、文件系统)放在本目录下,按 `NN-topic.md` 命名。
+
+| 序号 | 文档 | 主题 | 关键源码 |
+| ---- | ---- | ---- | -------- |
+| 00 | [00-boot.md](./00-boot.md) | 内核启动协议(bootloader/固件与内核的接口契约,跨架构对照) | `arch/x86/boot/header.S`、`arch/arm64/kernel/head.S`、`arch/arm/boot/compressed/head.S`、`arch/riscv/kernel/head.S`、`drivers/firmware/efi/libstub/` |
+
+## 架构相关
+
+架构文档放在 `docs/arch/<arch>/` 下,子目录名与源码树 `arch/` 下的目录名保持一致。完整索引见 [arch/README.md](./arch/README.md)。
+
+| 架构 | 文档 | 主题 | 关键源码 |
+| ---- | ---- | ---- | -------- |
+| x86 | [arch/x86/00-boot.md](./arch/x86/00-boot.md) | x86 启动流程 | `arch/x86/boot/header.S`、`arch/x86/boot/compressed/head_64.S`、`arch/x86/kernel/head_64.S`、`arch/x86/kernel/setup.c` |
+| arm64 | [arch/arm64/00-boot.md](./arch/arm64/00-boot.md) | arm64 启动流程 | `arch/arm64/kernel/head.S`、`arch/arm64/kernel/pi/map_kernel.c`、`arch/arm64/kernel/setup.c`、`arch/arm64/mm/mmu.c` |
+| arm | [arch/arm/00-boot.md](./arch/arm/00-boot.md) | 32 位 ARM 启动流程 | `arch/arm/boot/compressed/head.S`、`arch/arm/kernel/head.S`、`arch/arm/kernel/head-common.S`、`arch/arm/mm/mmu.c` |
+| riscv | [arch/riscv/00-boot.md](./arch/riscv/00-boot.md) | riscv 启动流程 | `arch/riscv/kernel/head.S`、`arch/riscv/mm/init.c`、`arch/riscv/kernel/setup.c`、`arch/riscv/kernel/smpboot.c` |
