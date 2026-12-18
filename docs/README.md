@@ -19,6 +19,7 @@
 | 06 | [06-task-struct.md](./06-task-struct.md) | task_struct 结构体(布局、字段分区、锁归属、生命周期) | `include/linux/sched.h`、`kernel/fork.c`、`arch/x86/include/asm/processor.h`、`include/linux/compiler_types.h` |
 | 07 | [07-irq.md](./07-irq.md) | 硬中断子系统(irq_desc/irq_chip/irqaction/irq_domain、流控与线程化) | `kernel/irq/handle.c`、`kernel/irq/chip.c`、`kernel/irq/manage.c`、`include/linux/irqdesc.h` |
 | 08 | [08-softirq.md](./08-softirq.md) | 软中断(softirq 向量、pending 位图、ksoftirqd、tasklet、四种下半部选型) | `kernel/softirq.c`、`include/linux/interrupt.h`、`arch/x86/include/asm/hardirq.h` |
+| 09 | [09-user-kernel.md](./09-user-kernel.md) | 用户态与内核态(特权级、地址空间隔离、系统调用入口/出口、uaccess) | `arch/x86/entry/entry_64.S`、`arch/x86/entry/syscall_64.c`、`include/linux/entry-common.h`、`include/linux/uaccess.h` |
 
 ## 架构相关
 
