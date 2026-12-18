@@ -16,6 +16,7 @@
 | 03 | [03-init.md](./03-init.md) | 内核初始化:`start_kernel` → `rest_init` → initcall → 用户态 init | `init/main.c`、`init/do_mounts.c`、`init/initramfs.c`、`fs/exec.c`、`fs/binfmt_elf.c` |
 | 04 | [04-process.md](./04-process.md) | 进程管理与生命周期(task_struct、fork/clone、exit、zombie 回收) | `include/linux/sched.h`、`kernel/fork.c`、`kernel/exit.c`、`init/init_task.c` |
 | 05 | [05-sched.md](./05-sched.md) | 进程调度器(sched_class 分层、EEVDF、pick_next_task、context_switch) | `kernel/sched/core.c`、`kernel/sched/fair.c`、`kernel/sched/sched.h`、`include/asm-generic/vmlinux.lds.h` |
+| 06 | [06-task-struct.md](./06-task-struct.md) | task_struct 结构体(布局、字段分区、锁归属、生命周期) | `include/linux/sched.h`、`kernel/fork.c`、`arch/x86/include/asm/processor.h`、`include/linux/compiler_types.h` |
 
 ## 架构相关
 
