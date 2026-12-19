@@ -9,7 +9,7 @@ VFS(Virtual File System,虚拟文件系统)用四个核心对象描述"文件":
 
 | 对象 | 代表什么 | 本文 |
 | ---- | -------- | ---- |
-| `struct super_block` | 一个已挂载的文件系统实例 | 不展开 |
+| `struct super_block` | 一个已挂载的文件系统实例 | [31-vfs-superblock.md](./31-vfs-superblock.md) |
 | `struct inode` | **一个文件/目录的元数据**(类型、权限、属主、大小、链接数、时间戳) | 本篇 |
 | `struct dentry` | 路径中的一个名字分量,把名字映射到 inode | [16-vfs-dentry.md](./16-vfs-dentry.md) |
 | `struct file` | 一次 `open()` 建立的访问会话(位置、模式、操作表) | [17-vfs-file.md](./17-vfs-file.md) |
@@ -590,4 +590,4 @@ retry:
 - `Documentation/filesystems/locking.rst` —— 各 inode 操作的锁约定。
 - `Documentation/filesystems/porting.rst` —— VFS/文件系统接口的变更记录。
 - `Documentation/admin-guide/sysctl/vm.rst` 中 `dirtytime_expire_seconds` 条目;`Documentation/filesystems/multigrain-ts.rst`(多粒度时间戳,`IOP_MGTIME`/`I_CTIME_QUERIED`)。
-- 相关文档:[16-vfs-dentry.md](./16-vfs-dentry.md)(dentry 缓存)、[17-vfs-file.md](./17-vfs-file.md)(打开文件对象)、[18-vfs-read-write.md](./18-vfs-read-write.md)(读写路径与页缓存)。
+- 相关文档:[31-vfs-superblock.md](./31-vfs-superblock.md)(super_block 生命周期与 `sget_fc()`)、[16-vfs-dentry.md](./16-vfs-dentry.md)(dentry 缓存)、[17-vfs-file.md](./17-vfs-file.md)(打开文件对象)、[18-vfs-read-write.md](./18-vfs-read-write.md)(读写路径与页缓存)、[32-vfs-namei.md](./32-vfs-namei.md)(路径查找与权限检查)、[33-vfs-mount.md](./33-vfs-mount.md)(挂载树与 umount)。

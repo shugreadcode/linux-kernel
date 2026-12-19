@@ -196,7 +196,7 @@ flowchart TD
 关键函数:
 
 - `build_open_flags()`(`fs/open.c:1202`)把用户 flags 翻译成 `struct open_flags {open_flag, mode, acc_mode, intent, lookup_flags}`(`fs/internal.h:186`):`O_TRUNC` 追加 `MAY_WRITE`,`O_APPEND` 追加 `MAY_APPEND`,`O_PATH` 清 `acc_mode`;`__O_SYNC` 隐含 `O_DSYNC`;`openat2()` 的 `RESOLVE_*` 转成 `LOOKUP_NO_XDEV`/`LOOKUP_BENEATH`/`LOOKUP_IN_ROOT`/`LOOKUP_CACHED` 等;`O_CREAT|O_EXCL` 强制 `O_NOFOLLOW`。
-- `do_file_open()`(`fs/namei.c:5024`)最多尝试三次 `path_openat()`:`LOOKUP_RCU` → 去掉 RCU → 加 `LOOKUP_REVAL`。
+- `do_file_open()`(`fs/namei.c:5024`)最多尝试三次 `path_openat()`:`LOOKUP_RCU` → 去掉 RCU → 加 `LOOKUP_REVAL`。路径查找本身(`link_path_walk()`、`open_last_lookups()`、`lookup_open()` 的创建分支)见 [32-vfs-namei.md](./32-vfs-namei.md) 3.10。
 - `path_openat()`(`fs/namei.c:4985`):先 `alloc_empty_file()`,再按 `__O_TMPFILE`/`O_PATH`/普通三路分发,成功后要求 `FMODE_OPENED`,否则 `fput_close()`。
 - `do_open()`(`fs/namei.c:4794`):`complete_walk()` 退出 RCU;`O_CREAT` 的各种 `-EEXIST`/`-EISDIR`/sticky 检查;普通文件 `O_TRUNC` 先 `mnt_want_write()`;`may_open()`(`fs/namei.c:4237`,按 `S_IFMT` 检查:目录不可写、设备需 `may_open_dev()`、`append-only` 必须以 `O_APPEND` 写、`O_NOATIME` 需属主)→ `inode_permission(MAY_OPEN|acc_mode)`;`atomic_open` 未完成打开的调 `vfs_open()`;`security_file_post_open()`;最后 `handle_truncate()`。
 - `do_sys_openat2()` 用 `FD_ADD(how->flags, do_file_open(...))`(`include/linux/file.h:252`):先 `get_unused_fd_flags()` 预留 fd,再调用 open,成功后 `fd_publish()` → `fd_install()`;失败自动 `put_unused_fd()` + `fput()`。**先占 fd 再 open** 避免并发 `close()` 把同一个 fd 号分配两次。
@@ -481,4 +481,4 @@ out:
 - `Documentation/filesystems/locking.rst` —— 各 `file_operations` 回调的锁约定。
 - `rust/kernel/file.rs` —— `fdget()`/`fput_light()` 借用模式的约束说明(Rust 侧注释,`fs/file.c:1178` 引用)。
 - `Documentation/admin-guide/sysctl/fs.rst` —— `file-max`、`file-nr`、`nr_open`。
-- 相关文档:[15-vfs-inode.md](./15-vfs-inode.md)、[16-vfs-dentry.md](./16-vfs-dentry.md)、[18-vfs-read-write.md](./18-vfs-read-write.md)、[04-process.md](../process/04-process.md)(fork/exit 对 files_struct 的处理)。
+- 相关文档:[15-vfs-inode.md](./15-vfs-inode.md)、[16-vfs-dentry.md](./16-vfs-dentry.md)、[18-vfs-read-write.md](./18-vfs-read-write.md)、[32-vfs-namei.md](./32-vfs-namei.md)(open 之前的路径查找)、[31-vfs-superblock.md](./31-vfs-superblock.md)、[33-vfs-mount.md](./33-vfs-mount.md)(`mnt_want_write()`、`FMODE_NEED_UNMOUNT`)、[04-process.md](../process/04-process.md)(fork/exit 对 files_struct 的处理)。

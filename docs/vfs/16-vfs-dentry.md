@@ -400,7 +400,7 @@ __d_move(dentry, target, exchange)
 ### 3.12 挂载点与 automount
 
 - `d_set_mounted(dentry)`(`fs/dcache.c:1616`):在 `rename_lock` 读侧与 `d_set_mounted_lock`(seqlock)写侧下,先确认所有祖先仍已哈希(与 `d_invalidate()` 互斥),再确认本 dentry 未被 unlink、尚未是挂载点,然后置 `DCACHE_MOUNTED`。
-- 路径解析每一步(`traverse_mounts()`,`fs/namei.c:1641`)用 `smp_load_acquire(&dentry->d_flags)` 读标志:无 `DCACHE_MANAGED_DENTRY` 直接通过;有 `DCACHE_MOUNTED` 则 `lookup_mnt()` 跳到挂载根;有 `DCACHE_NEED_AUTOMOUNT` 则 `follow_automount()`(RCU 模式下会先 `try_to_unlazy()`)。
+- 路径解析每一步(`traverse_mounts()`,`fs/namei.c:1641`)用 `smp_load_acquire(&dentry->d_flags)` 读标志:无 `DCACHE_MANAGED_DENTRY` 直接通过;有 `DCACHE_MOUNTED` 则 `lookup_mnt()` 跳到挂载根;有 `DCACHE_NEED_AUTOMOUNT` 则 `follow_automount()`(RCU 模式下会先 `try_to_unlazy()`)。完整的跨越挂载点流程见 [32-vfs-namei.md](./32-vfs-namei.md) 3.6,挂载点对象与挂载树见 [33-vfs-mount.md](./33-vfs-mount.md)。
 - `path_has_submounts(parent)`(`fs/dcache.c:1593`)用 `d_walk(path_check_mount)` 判断子树是否有挂载点,rmdir/umount 路径使用。
 
 ## 4. 关键代码走读
@@ -569,4 +569,4 @@ static struct dentry *dentry_kill(struct dentry *dentry)
 - `Documentation/filesystems/porting.rst` —— `d_revalidate()` 新参数、`d_children`/`d_sib` 改名。
 - `lib/list_lru.c`、`include/linux/list_lru.h` —— 超级块级 LRU 与 memcg 感知。
 - `lib/lockref.c` —— `lockref` 的无锁快路径与 `lockref_mark_dead()`。
-- 相关文档:[15-vfs-inode.md](./15-vfs-inode.md)、[17-vfs-file.md](./17-vfs-file.md)、[18-vfs-read-write.md](./18-vfs-read-write.md)。
+- 相关文档:[15-vfs-inode.md](./15-vfs-inode.md)、[17-vfs-file.md](./17-vfs-file.md)、[18-vfs-read-write.md](./18-vfs-read-write.md)、[32-vfs-namei.md](./32-vfs-namei.md)(在 dcache 之上的路径查找)、[31-vfs-superblock.md](./31-vfs-superblock.md)、[33-vfs-mount.md](./33-vfs-mount.md)。
