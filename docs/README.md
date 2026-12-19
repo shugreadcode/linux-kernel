@@ -18,6 +18,7 @@
 | [`memory/`](./memory/) | 内存管理 | 4 |
 | [`vfs/`](./vfs/) | 虚拟文件系统(VFS) | 4 |
 | [`sync/`](./sync/) | 并发同步(锁、RCU、工作队列) | 3 |
+| [`driver/`](./driver/) | 设备驱动(设备模型、探测、sysfs、platform、设备树、ACPI、电源管理、字符设备) | 9 |
 
 ### 启动(`boot/`)
 
@@ -80,6 +81,20 @@
 | 19 | [sync/19-lock.md](./sync/19-lock.md) | 锁机制(qspinlock/MCS 排队、spinlock 的 irqsave/bh/irq 变体、mutex 快慢路径与 handoff、rtmutex 优先级继承、lockdep 死锁检测、PREEMPT_RT 差异) | `kernel/locking/qspinlock.c`、`kernel/locking/mutex.c`、`kernel/locking/rtmutex.c`、`kernel/locking/lockdep.c`、`include/linux/spinlock_types.h`、`include/linux/mutex_types.h`、`include/linux/lockdep_types.h` |
 | 20 | [sync/20-rcu.md](./sync/20-rcu.md) | RCU(读侧临界区、`rcu_assign_pointer`/`rcu_dereference`、`rcu_segcblist` 四段回调、`rcu_node` 组合树与 QS 上报、GP kthread 状态机、加速宽限期、SRCU) | `kernel/rcu/tree.c`、`kernel/rcu/tree_plugin.h`、`kernel/rcu/rcu_segcblist.c`、`kernel/rcu/srcutree.c`、`include/linux/rcupdate.h`、`include/linux/rcu_segcblist.h`、`include/linux/rcu_node_tree.h` |
 | 21 | [sync/21-workqueue.md](./sync/21-workqueue.md) | 工作队列(cmwq、`work_struct->data` 位域、`worker_pool`/`pool_workqueue`/`worker`、max_active 与 inactive_works、flush 颜色机制、cancel_work_sync、rescuer、BH 队列) | `kernel/workqueue.c`、`include/linux/workqueue.h`、`include/linux/workqueue_types.h`、`kernel/workqueue_internal.h` |
+
+### 设备驱动(`driver/`)
+
+| 序号 | 文档 | 主题 | 关键源码 |
+| ---- | ---- | ---- | -------- |
+| 22 | [driver/22-driver-overview.md](./driver/22-driver-overview.md) | 设备驱动整体架构(分层结构、总线-设备-驱动-类四元模型、从设备树到 `/dev` 的完整链路、子模块地图、初始化顺序) | `drivers/base/`、`lib/kobject.c`、`fs/sysfs/`、`fs/char_dev.c`、`drivers/of/`、`drivers/acpi/`、`drivers/base/power/` |
+| 23 | [driver/23-driver-model.md](./driver/23-driver-model.md) | 设备模型核心(`device`/`device_driver`/`bus_type`/`class`、`subsys_private`/`device_private`、kobject/kset/klist 底座、注册/注销/引用计数、`device_link` 与 fw_devlink) | `drivers/base/core.c`、`drivers/base/bus.c`、`drivers/base/driver.c`、`drivers/base/class.c`、`drivers/base/init.c`、`drivers/base/base.h`、`include/linux/device.h`、`include/linux/device/*.h`、`include/linux/kobject.h`、`lib/kobject.c` |
+| 24 | [driver/24-driver-bind.md](./driver/24-driver-bind.md) | 设备绑定与探测(设备侧/驱动侧两条入口、`really_probe()` 十二步、deferred probe 双链表与超时、async probe 两趟扫描、bind/unbind、devres 托管资源与资源组) | `drivers/base/dd.c`、`drivers/base/bus.c`、`drivers/base/devres.c`、`include/linux/device/driver.h`、`include/linux/device/devres.h` |
+| 25 | [driver/25-sysfs.md](./driver/25-sysfs.md) | kobject 与 sysfs(kobject→sysfs→kernfs 三层、`attribute`/`attribute_group`/`sysfs_ops`/`DEVICE_ATTR`、读写路径与 `sysfs_emit()`、符号链接、uevent 组装与 netlink/uevent_helper、MODALIAS 与模块自动加载) | `lib/kobject.c`、`lib/kobject_uevent.c`、`fs/sysfs/`、`fs/kernfs/`、`include/linux/kobject.h`、`include/linux/sysfs.h`、`drivers/base/core.c` |
+| 26 | [driver/26-platform.md](./driver/26-platform.md) | platform 总线(`platform_device`/`platform_driver`、`struct resource` 与全局资源树、三种创建方式、五级 `platform_match()`、`platform_probe()` 包装、`platform_get_irq()` 的 DT/ACPI 回退、DMA 配置) | `drivers/base/platform.c`、`include/linux/platform_device.h`、`include/linux/ioport.h`、`kernel/resource.c`、`drivers/of/platform.c`、`drivers/acpi/acpi_platform.c` |
+| 27 | [driver/27-devicetree.md](./driver/27-devicetree.md) | 设备树(FDT 布局与两遍展开、`device_node`/`property`/`of_device_id`、`of_property_read_*`/phandle API、`of_platform_populate()` 递归创建设备、`of_irq_get()` 与延迟探测、sysfs 镜像、overlay/changeset) | `drivers/of/fdt.c`、`drivers/of/base.c`、`drivers/of/property.c`、`drivers/of/platform.c`、`drivers/of/device.c`、`drivers/of/irq.c`、`drivers/of/address.c`、`include/linux/of.h`、`include/linux/device-id/of.h` |
+| 28 | [driver/28-acpi-enumeration.md](./driver/28-acpi-enumeration.md) | ACPI 枚举(表加载与 ACPICA、`acpi_bus_scan()` 两遍遍历、`acpi_device`/`_HID`/`_CID`/`_CLS`、scan handler 与普通设备分流、`acpi_create_platform_device()`、`acpi_bind_one()` 互链、`acpi_match_table` 与 `PRP0001` 兼容、热插拔通知) | `drivers/acpi/scan.c`、`drivers/acpi/bus.c`、`drivers/acpi/glue.c`、`drivers/acpi/acpi_platform.c`、`drivers/acpi/resource.c`、`drivers/acpi/property.c`、`include/acpi/acpi_bus.h`、`include/linux/acpi.h`、`include/linux/device-id/acpi.h` |
+| 29 | [driver/29-driver-pm.md](./driver/29-driver-pm.md) | 设备电源管理(`dev_pm_ops`/`dev_pm_info`、系统睡眠四阶段与回调优先级、direct_complete、运行时 PM 计数器与状态机、`pm_runtime_get/put` 族、autosuspend、唤醒源与 `wakeup_count`、PM QoS、`/sys/.../power/`) | `drivers/base/power/main.c`、`drivers/base/power/runtime.c`、`drivers/base/power/wakeup.c`、`drivers/base/power/qos.c`、`drivers/base/power/sysfs.c`、`drivers/base/power/generic_ops.c`、`include/linux/pm.h`、`include/linux/pm_runtime.h`、`include/linux/pm_wakeup.h`、`kernel/power/suspend.c` |
+| 30 | [driver/30-chardev.md](./driver/30-chardev.md) | 字符设备与设备号(`dev_t` 编码、设备号区间注册与重叠检查、`struct cdev`/`kobj_map`、`chrdev_open()` 分派、`request_module` 兜底、devtmpfs 自动创建节点、`/proc/devices`、`/sys/dev/char/`) | `fs/char_dev.c`、`drivers/base/map.c`、`drivers/base/devtmpfs.c`、`fs/inode.c`、`include/linux/cdev.h`、`include/linux/kdev_t.h`、`include/linux/fs.h` |
 
 ## 架构相关
 
