@@ -21,6 +21,7 @@
 | 08 | [08-softirq.md](./08-softirq.md) | 软中断(softirq 向量、pending 位图、ksoftirqd、tasklet、四种下半部选型) | `kernel/softirq.c`、`include/linux/interrupt.h`、`arch/x86/include/asm/hardirq.h` |
 | 09 | [09-user-kernel.md](./09-user-kernel.md) | 用户态与内核态(特权级、地址空间隔离、系统调用入口/出口、uaccess) | `arch/x86/entry/entry_64.S`、`arch/x86/entry/syscall_64.c`、`include/linux/entry-common.h`、`include/linux/uaccess.h` |
 | 10 | [10-syscall.md](./10-syscall.md) | 系统调用(编号表、SYSCALL_DEFINEx 三层展开、pt_regs 参数编组、重启语义) | `include/linux/syscalls.h`、`arch/x86/include/asm/syscall_wrapper.h`、`arch/x86/entry/syscalls/syscall_64.tbl`、`arch/x86/entry/syscall_64.c` |
+| 11 | [11-mm-page-table.md](./11-mm-page-table.md) | 页表(五级命名与折叠、PTE 位域、分配/缺页填充/拆除/fork 复制、TLB 刷新) | `include/linux/pgtable.h`、`mm/memory.c`、`mm/pgtable-generic.c`、`mm/mmu_gather.c`、`arch/x86/include/asm/pgtable_types.h`、`arch/x86/mm/fault.c` |
 
 ## 架构相关
 
