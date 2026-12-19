@@ -486,9 +486,10 @@ RT 内核的 `local_bh_disable()` 不能简单地改 `preempt_count`,因为**任
 - **网络**:`NET_TX_SOFTIRQ`/`NET_RX_SOFTIRQ` 是 NAPI 的入口,`net_rx_action()` 在软中断里轮询 NAPI 队列。
 - **块层**:`BLOCK_SOFTIRQ` 处理 `blk_mq` 的完成回调。
 - **定时器**:`TIMER_SOFTIRQ`/`HRTIMER_SOFTIRQ` 驱动定时器到期。
-- **RCU**:`RCU_SOFTIRQ` 调用 `rcu_do_batch()` 处理回调,是 RCU 宽限期结束后的实际工作。
+- **RCU**:`RCU_SOFTIRQ` 调用 `rcu_do_batch()` 处理回调,是 RCU 宽限期结束后的实际工作;详见 [20-rcu.md](../sync/20-rcu.md) §3.5。
 - **CPU hotplug**:`takeover_tasklets()` 把下线 CPU 的 tasklet 链表搬到当前 CPU。
-- **workqueue**:软中断和 workqueue 是并列关系,选型见 §1 的表。
+- **workqueue**:软中断和 workqueue 是并列关系,选型见 §1 的表;`WQ_BH` 队列在软中断里执行,见 [21-workqueue.md](../sync/21-workqueue.md) §3.9。
+- **锁**:软中断里只能用 `spin_lock_irqsave()` 一类的自旋锁,见 [19-lock.md](../sync/19-lock.md) §3.3。
 
 ## 7. 参考资料
 
@@ -499,3 +500,5 @@ RT 内核的 `local_bh_disable()` 不能简单地改 `preempt_count`,因为**任
 - 相关文档:
   - [07-irq.md](./07-irq.md) —— 硬中断:软中断的上游
   - [05-sched.md](../process/05-sched.md) —— `SCHED_SOFTIRQ` 与调度器的关系
+  - [21-workqueue.md](../sync/21-workqueue.md) —— 工作队列:软中断之外的另一种下半部
+  - [20-rcu.md](../sync/20-rcu.md) —— RCU:`RCU_SOFTIRQ` 的回调批处理

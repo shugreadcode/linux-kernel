@@ -17,6 +17,7 @@
 | [`syscall/`](./syscall/) | 系统调用与用户态/内核态 | 2 |
 | [`memory/`](./memory/) | 内存管理 | 4 |
 | [`vfs/`](./vfs/) | 虚拟文件系统(VFS) | 4 |
+| [`sync/`](./sync/) | 并发同步(锁、RCU、工作队列) | 3 |
 
 ### 启动(`boot/`)
 
@@ -71,6 +72,14 @@
 | 16 | [vfs/16-vfs-dentry.md](./vfs/16-vfs-dentry.md) | VFS dentry(struct dentry、d_flags、dcache 哈希/树/LRU、RCU 查找、d_alloc_parallel 并行查找、d_splice_alias、dput/dentry_kill、d_move) | `fs/dcache.c`、`include/linux/dcache.h`、`fs/namei.c`、`fs/super.c` |
 | 17 | [vfs/17-vfs-file.md](./vfs/17-vfs-file.md) | VFS file(struct file、f_mode、file_operations、files_struct/fdtable、fdget 借用与克隆、file_ref、open/close/do_dentry_open、__fput) | `fs/file_table.c`、`fs/file.c`、`fs/open.c`、`fs/namei.c`、`include/linux/fs.h`、`include/linux/fdtable.h`、`include/linux/file.h`、`include/linux/file_ref.h` |
 | 18 | [vfs/18-vfs-read-write.md](./vfs/18-vfs-read-write.md) | VFS 文件读写(read/write/preadv 系统调用、kiocb/iov_iter、generic_file_read_iter/filemap_read、readahead、generic_perform_write/write_begin/write_end、脏页回写、O_DIRECT、ext4 实例) | `fs/read_write.c`、`mm/filemap.c`、`mm/readahead.c`、`mm/page-writeback.c`、`include/linux/fs.h`、`include/linux/uio.h`、`lib/iov_iter.c`、`fs/ext4/file.c`、`fs/ext4/inode.c` |
+
+### 并发同步(`sync/`)
+
+| 序号 | 文档 | 主题 | 关键源码 |
+| ---- | ---- | ---- | -------- |
+| 19 | [sync/19-lock.md](./sync/19-lock.md) | 锁机制(qspinlock/MCS 排队、spinlock 的 irqsave/bh/irq 变体、mutex 快慢路径与 handoff、rtmutex 优先级继承、lockdep 死锁检测、PREEMPT_RT 差异) | `kernel/locking/qspinlock.c`、`kernel/locking/mutex.c`、`kernel/locking/rtmutex.c`、`kernel/locking/lockdep.c`、`include/linux/spinlock_types.h`、`include/linux/mutex_types.h`、`include/linux/lockdep_types.h` |
+| 20 | [sync/20-rcu.md](./sync/20-rcu.md) | RCU(读侧临界区、`rcu_assign_pointer`/`rcu_dereference`、`rcu_segcblist` 四段回调、`rcu_node` 组合树与 QS 上报、GP kthread 状态机、加速宽限期、SRCU) | `kernel/rcu/tree.c`、`kernel/rcu/tree_plugin.h`、`kernel/rcu/rcu_segcblist.c`、`kernel/rcu/srcutree.c`、`include/linux/rcupdate.h`、`include/linux/rcu_segcblist.h`、`include/linux/rcu_node_tree.h` |
+| 21 | [sync/21-workqueue.md](./sync/21-workqueue.md) | 工作队列(cmwq、`work_struct->data` 位域、`worker_pool`/`pool_workqueue`/`worker`、max_active 与 inactive_works、flush 颜色机制、cancel_work_sync、rescuer、BH 队列) | `kernel/workqueue.c`、`include/linux/workqueue.h`、`include/linux/workqueue_types.h`、`kernel/workqueue_internal.h` |
 
 ## 架构相关
 
