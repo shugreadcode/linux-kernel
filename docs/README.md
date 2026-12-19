@@ -23,6 +23,7 @@
 | 10 | [10-syscall.md](./10-syscall.md) | 系统调用(编号表、SYSCALL_DEFINEx 三层展开、pt_regs 参数编组、重启语义) | `include/linux/syscalls.h`、`arch/x86/include/asm/syscall_wrapper.h`、`arch/x86/entry/syscalls/syscall_64.tbl`、`arch/x86/entry/syscall_64.c` |
 | 11 | [11-mm-page-table.md](./11-mm-page-table.md) | 页表(五级命名与折叠、PTE 位域、分配/缺页填充/拆除/fork 复制、TLB 刷新) | `include/linux/pgtable.h`、`mm/memory.c`、`mm/pgtable-generic.c`、`mm/mmu_gather.c`、`arch/x86/include/asm/pgtable_types.h`、`arch/x86/mm/fault.c` |
 | 12 | [12-mm-buddy.md](./12-mm-buddy.md) | 伙伴系统(free_area×migratetype、PCP、水位线、expand/合并、fallback、慢路径回收压缩、初始化) | `mm/page_alloc.c`、`mm/page_alloc.h`、`include/linux/mmzone.h`、`include/linux/pageblock-flags.h`、`mm/mm_init.c`、`mm/page_isolation.c`、`mm/page_reporting.c` |
+| 13 | [13-mm-slub.md](./13-mm-slub.md) | SLUB 对象分配器(sheaf/barn 两级缓存、freelist_counters、分配/释放快慢路径、slab 创建、kmalloc 缓存族) | `mm/slub.c`、`mm/slab.h`、`mm/slab_common.c`、`include/linux/slab.h` |
 
 ## 架构相关
 
