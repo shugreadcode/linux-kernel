@@ -460,7 +460,7 @@ int generic_handle_domain_irq(struct irq_domain *domain, irq_hw_number_t hwirq)
 - **CPU hotplug**:`kernel/irq/cpuhotplug.c` 在 CPU 下线时迁移中断。
 - **procfs**:`/proc/interrupts` 由 `kernel/irq/proc.c` 输出,每行一个 `irq_desc`,列出每 CPU 的计数。
 - **架构层**:`handle_arch_irq` / `sysvec_*` 是架构入口,`arch/x86/kernel/apic/` 下有 APIC 的具体分发。
-- **启动流程**:[03-init.md](./03-init.md) 里 `early_irq_init()`/`init_IRQ()` 就是这个子系统的初始化入口。
+- **启动流程**:[03-init.md](../boot/03-init.md) 里 `early_irq_init()`/`init_IRQ()` 就是这个子系统的初始化入口。
 
 ## 7. 参考资料
 
@@ -470,4 +470,4 @@ int generic_handle_domain_irq(struct irq_domain *domain, irq_hw_number_t hwirq)
 - `include/linux/irqdomain.h` —— `irq_domain` 的 API
 - 相关文档:
   - [08-softirq.md](./08-softirq.md) —— 软中断:硬中断之后"下半部"的处理
-  - [03-init.md](./03-init.md) —— `init_IRQ()` 的调用位置
+  - [03-init.md](../boot/03-init.md) —— `init_IRQ()` 的调用位置

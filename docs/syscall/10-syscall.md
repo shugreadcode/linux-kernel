@@ -409,12 +409,12 @@ static inline int syscall_get_nr(struct task_struct *task, struct pt_regs *regs)
 ## 6. 与其他模块的交互
 
 - **用户态/内核态**:[09-user-kernel.md](./09-user-kernel.md) 讲了 `entry_SYSCALL_64` 如何构造 `pt_regs` 并调用 `do_syscall_64()` —— 本文是它的下游。
-- **中断子系统**:[07-irq.md](./07-irq.md) 的 `irqentry_enter()` 与系统调用的入口是对称的。
+- **中断子系统**:[07-irq.md](../interrupt/07-irq.md) 的 `irqentry_enter()` 与系统调用的入口是对称的。
 - **调度器**:`exit_to_user_mode_loop()` 在系统调用返回前可能调用 `schedule()`。
 - **信号**:`-ERESTARTSYS` 的重启逻辑由 `arch_do_signal_or_restart()` 处理。
 - **ptrace/seccomp/audit**:`syscall_trace_enter()` 在分发前介入,可以改变系统调用号或直接拒绝。
 - **vDSO**:有些系统调用(`gettimeofday`/`clock_gettime`/`getcpu`/`time`)**根本不陷入内核**,由 `arch/x86/entry/vdso/common/vclock_gettime.c` 里的 `__vdso_*` 直接在用户态完成,只有数据不可用时才 fallback 到系统调用。
-- **启动流程**:[03-init.md](./03-init.md) 里 `kernel_execve()` 是内核线程调用的第一个系统调用。
+- **启动流程**:[03-init.md](../boot/03-init.md) 里 `kernel_execve()` 是内核线程调用的第一个系统调用。
 
 ## 7. 参考资料
 
@@ -425,5 +425,5 @@ static inline int syscall_get_nr(struct task_struct *task, struct pt_regs *regs)
 - `arch/x86/include/asm/syscall_wrapper.h` —— x86 的 `pt_regs` 风格 stub(注释质量极高)
 - 相关文档:
   - [09-user-kernel.md](./09-user-kernel.md) —— 系统调用的入口与出口
-  - [07-irq.md](./07-irq.md) —— 中断入口与系统调用入口的对称性
-  - [03-init.md](./03-init.md) —— 第一次 `kernel_execve()`
+  - [07-irq.md](../interrupt/07-irq.md) —— 中断入口与系统调用入口的对称性
+  - [03-init.md](../boot/03-init.md) —— 第一次 `kernel_execve()`

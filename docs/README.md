@@ -6,29 +6,71 @@
 
 ## 通用主题
 
-通用主题文档(跨架构的机制,如启动、内存管理、调度、文件系统)放在本目录下,按 `NN-topic.md` 命名。
+通用主题文档(跨架构的机制)按子系统分目录存放,目录内按 `NN-topic.md` 命名;序号为最初的全局编号,保留不变以便交叉引用。
+
+| 目录 | 主题 | 文档数 |
+| ---- | ---- | ------ |
+| [`boot/`](./boot/) | 启动 | 2 |
+| [`build/`](./build/) | 构建系统 | 2 |
+| [`process/`](./process/) | 进程 | 3 |
+| [`interrupt/`](./interrupt/) | 中断 | 2 |
+| [`syscall/`](./syscall/) | 系统调用与用户态/内核态 | 2 |
+| [`memory/`](./memory/) | 内存管理 | 4 |
+| [`vfs/`](./vfs/) | 虚拟文件系统(VFS) | 4 |
+
+### 启动(`boot/`)
 
 | 序号 | 文档 | 主题 | 关键源码 |
 | ---- | ---- | ---- | -------- |
-| 00 | [00-boot.md](./00-boot.md) | 内核启动协议(bootloader/固件与内核的接口契约,跨架构对照) | `arch/x86/boot/header.S`、`arch/arm64/kernel/head.S`、`arch/arm/boot/compressed/head.S`、`arch/riscv/kernel/head.S`、`drivers/firmware/efi/libstub/` |
-| 01 | [01-build.md](./01-build.md) | 内核构建系统(Kconfig + Kbuild,递归 make 与增量编译) | `Makefile`、`Kbuild`、`scripts/Makefile.build`、`scripts/Kbuild.include`、`scripts/kconfig/` |
-| 02 | [02-make-targets.md](./02-make-targets.md) | make 目标清单与定义位置(配置/构建/模块/安装/打包/架构镜像) | `Makefile`、`scripts/kconfig/Makefile`、`scripts/Makefile.package`、`arch/*/Makefile` |
-| 03 | [03-init.md](./03-init.md) | 内核初始化:`start_kernel` → `rest_init` → initcall → 用户态 init | `init/main.c`、`init/do_mounts.c`、`init/initramfs.c`、`fs/exec.c`、`fs/binfmt_elf.c` |
-| 04 | [04-process.md](./04-process.md) | 进程管理与生命周期(task_struct、fork/clone、exit、zombie 回收) | `include/linux/sched.h`、`kernel/fork.c`、`kernel/exit.c`、`init/init_task.c` |
-| 05 | [05-sched.md](./05-sched.md) | 进程调度器(sched_class 分层、EEVDF、pick_next_task、context_switch) | `kernel/sched/core.c`、`kernel/sched/fair.c`、`kernel/sched/sched.h`、`include/asm-generic/vmlinux.lds.h` |
-| 06 | [06-task-struct.md](./06-task-struct.md) | task_struct 结构体(布局、字段分区、锁归属、生命周期) | `include/linux/sched.h`、`kernel/fork.c`、`arch/x86/include/asm/processor.h`、`include/linux/compiler_types.h` |
-| 07 | [07-irq.md](./07-irq.md) | 硬中断子系统(irq_desc/irq_chip/irqaction/irq_domain、流控与线程化) | `kernel/irq/handle.c`、`kernel/irq/chip.c`、`kernel/irq/manage.c`、`include/linux/irqdesc.h` |
-| 08 | [08-softirq.md](./08-softirq.md) | 软中断(softirq 向量、pending 位图、ksoftirqd、tasklet、四种下半部选型) | `kernel/softirq.c`、`include/linux/interrupt.h`、`arch/x86/include/asm/hardirq.h` |
-| 09 | [09-user-kernel.md](./09-user-kernel.md) | 用户态与内核态(特权级、地址空间隔离、系统调用入口/出口、uaccess) | `arch/x86/entry/entry_64.S`、`arch/x86/entry/syscall_64.c`、`include/linux/entry-common.h`、`include/linux/uaccess.h` |
-| 10 | [10-syscall.md](./10-syscall.md) | 系统调用(编号表、SYSCALL_DEFINEx 三层展开、pt_regs 参数编组、重启语义) | `include/linux/syscalls.h`、`arch/x86/include/asm/syscall_wrapper.h`、`arch/x86/entry/syscalls/syscall_64.tbl`、`arch/x86/entry/syscall_64.c` |
-| 11 | [11-mm-page-table.md](./11-mm-page-table.md) | 页表(五级命名与折叠、PTE 位域、分配/缺页填充/拆除/fork 复制、TLB 刷新) | `include/linux/pgtable.h`、`mm/memory.c`、`mm/pgtable-generic.c`、`mm/mmu_gather.c`、`arch/x86/include/asm/pgtable_types.h`、`arch/x86/mm/fault.c` |
-| 12 | [12-mm-buddy.md](./12-mm-buddy.md) | 伙伴系统(free_area×migratetype、PCP、水位线、expand/合并、fallback、慢路径回收压缩、初始化) | `mm/page_alloc.c`、`mm/page_alloc.h`、`include/linux/mmzone.h`、`include/linux/pageblock-flags.h`、`mm/mm_init.c`、`mm/page_isolation.c`、`mm/page_reporting.c` |
-| 13 | [13-mm-slub.md](./13-mm-slub.md) | SLUB 对象分配器(sheaf/barn 两级缓存、freelist_counters、分配/释放快慢路径、slab 创建、kmalloc 缓存族) | `mm/slub.c`、`mm/slab.h`、`mm/slab_common.c`、`include/linux/slab.h` |
-| 14 | [14-mm-virtual-memory.md](./14-mm-virtual-memory.md) | 虚拟内存(mm_struct/VMA、maple tree、per-VMA 锁、mmap/munmap/mprotect/mremap/madvise、fork/exit) | `mm/mmap.c`、`mm/vma.c`、`mm/vma_init.c`、`mm/mmap_lock.c`、`include/linux/mm_types.h`、`include/linux/mm.h`、`kernel/fork.c`、`fs/proc/task_mmu.c` |
-| 15 | [15-vfs-inode.md](./15-vfs-inode.md) | VFS inode(struct inode、i_state 访问器、inode 哈希/LRU、iget_locked/iput 生命周期、脏化与回写、时间戳) | `fs/inode.c`、`fs/fs-writeback.c`、`include/linux/fs.h`、`include/linux/fs/super_types.h`、`fs/super.c`、`fs/attr.c`、`fs/stat.c` |
-| 16 | [16-vfs-dentry.md](./16-vfs-dentry.md) | VFS dentry(struct dentry、d_flags、dcache 哈希/树/LRU、RCU 查找、d_alloc_parallel 并行查找、d_splice_alias、dput/dentry_kill、d_move) | `fs/dcache.c`、`include/linux/dcache.h`、`fs/namei.c`、`fs/super.c` |
-| 17 | [17-vfs-file.md](./17-vfs-file.md) | VFS file(struct file、f_mode、file_operations、files_struct/fdtable、fdget 借用与克隆、file_ref、open/close/do_dentry_open、__fput) | `fs/file_table.c`、`fs/file.c`、`fs/open.c`、`fs/namei.c`、`include/linux/fs.h`、`include/linux/fdtable.h`、`include/linux/file.h`、`include/linux/file_ref.h` |
-| 18 | [18-vfs-read-write.md](./18-vfs-read-write.md) | VFS 文件读写(read/write/preadv 系统调用、kiocb/iov_iter、generic_file_read_iter/filemap_read、readahead、generic_perform_write/write_begin/write_end、脏页回写、O_DIRECT、ext4 实例) | `fs/read_write.c`、`mm/filemap.c`、`mm/readahead.c`、`mm/page-writeback.c`、`include/linux/fs.h`、`include/linux/uio.h`、`lib/iov_iter.c`、`fs/ext4/file.c`、`fs/ext4/inode.c` |
+| 00 | [boot/00-boot.md](./boot/00-boot.md) | 内核启动协议(bootloader/固件与内核的接口契约,跨架构对照) | `arch/x86/boot/header.S`、`arch/arm64/kernel/head.S`、`arch/arm/boot/compressed/head.S`、`arch/riscv/kernel/head.S`、`drivers/firmware/efi/libstub/` |
+| 03 | [boot/03-init.md](./boot/03-init.md) | 内核初始化:`start_kernel` → `rest_init` → initcall → 用户态 init | `init/main.c`、`init/do_mounts.c`、`init/initramfs.c`、`fs/exec.c`、`fs/binfmt_elf.c` |
+
+### 构建系统(`build/`)
+
+| 序号 | 文档 | 主题 | 关键源码 |
+| ---- | ---- | ---- | -------- |
+| 01 | [build/01-build.md](./build/01-build.md) | 内核构建系统(Kconfig + Kbuild,递归 make 与增量编译) | `Makefile`、`Kbuild`、`scripts/Makefile.build`、`scripts/Kbuild.include`、`scripts/kconfig/` |
+| 02 | [build/02-make-targets.md](./build/02-make-targets.md) | make 目标清单与定义位置(配置/构建/模块/安装/打包/架构镜像) | `Makefile`、`scripts/kconfig/Makefile`、`scripts/Makefile.package`、`arch/*/Makefile` |
+
+### 进程(`process/`)
+
+| 序号 | 文档 | 主题 | 关键源码 |
+| ---- | ---- | ---- | -------- |
+| 04 | [process/04-process.md](./process/04-process.md) | 进程管理与生命周期(task_struct、fork/clone、exit、zombie 回收) | `include/linux/sched.h`、`kernel/fork.c`、`kernel/exit.c`、`init/init_task.c` |
+| 05 | [process/05-sched.md](./process/05-sched.md) | 进程调度器(sched_class 分层、EEVDF、pick_next_task、context_switch) | `kernel/sched/core.c`、`kernel/sched/fair.c`、`kernel/sched/sched.h`、`include/asm-generic/vmlinux.lds.h` |
+| 06 | [process/06-task-struct.md](./process/06-task-struct.md) | task_struct 结构体(布局、字段分区、锁归属、生命周期) | `include/linux/sched.h`、`kernel/fork.c`、`arch/x86/include/asm/processor.h`、`include/linux/compiler_types.h` |
+
+### 中断(`interrupt/`)
+
+| 序号 | 文档 | 主题 | 关键源码 |
+| ---- | ---- | ---- | -------- |
+| 07 | [interrupt/07-irq.md](./interrupt/07-irq.md) | 硬中断子系统(irq_desc/irq_chip/irqaction/irq_domain、流控与线程化) | `kernel/irq/handle.c`、`kernel/irq/chip.c`、`kernel/irq/manage.c`、`include/linux/irqdesc.h` |
+| 08 | [interrupt/08-softirq.md](./interrupt/08-softirq.md) | 软中断(softirq 向量、pending 位图、ksoftirqd、tasklet、四种下半部选型) | `kernel/softirq.c`、`include/linux/interrupt.h`、`arch/x86/include/asm/hardirq.h` |
+
+### 系统调用与用户态/内核态(`syscall/`)
+
+| 序号 | 文档 | 主题 | 关键源码 |
+| ---- | ---- | ---- | -------- |
+| 09 | [syscall/09-user-kernel.md](./syscall/09-user-kernel.md) | 用户态与内核态(特权级、地址空间隔离、系统调用入口/出口、uaccess) | `arch/x86/entry/entry_64.S`、`arch/x86/entry/syscall_64.c`、`include/linux/entry-common.h`、`include/linux/uaccess.h` |
+| 10 | [syscall/10-syscall.md](./syscall/10-syscall.md) | 系统调用(编号表、SYSCALL_DEFINEx 三层展开、pt_regs 参数编组、重启语义) | `include/linux/syscalls.h`、`arch/x86/include/asm/syscall_wrapper.h`、`arch/x86/entry/syscalls/syscall_64.tbl`、`arch/x86/entry/syscall_64.c` |
+
+### 内存管理(`memory/`)
+
+| 序号 | 文档 | 主题 | 关键源码 |
+| ---- | ---- | ---- | -------- |
+| 11 | [memory/11-mm-page-table.md](./memory/11-mm-page-table.md) | 页表(五级命名与折叠、PTE 位域、分配/缺页填充/拆除/fork 复制、TLB 刷新) | `include/linux/pgtable.h`、`mm/memory.c`、`mm/pgtable-generic.c`、`mm/mmu_gather.c`、`arch/x86/include/asm/pgtable_types.h`、`arch/x86/mm/fault.c` |
+| 12 | [memory/12-mm-buddy.md](./memory/12-mm-buddy.md) | 伙伴系统(free_area×migratetype、PCP、水位线、expand/合并、fallback、慢路径回收压缩、初始化) | `mm/page_alloc.c`、`mm/page_alloc.h`、`include/linux/mmzone.h`、`include/linux/pageblock-flags.h`、`mm/mm_init.c`、`mm/page_isolation.c`、`mm/page_reporting.c` |
+| 13 | [memory/13-mm-slub.md](./memory/13-mm-slub.md) | SLUB 对象分配器(sheaf/barn 两级缓存、freelist_counters、分配/释放快慢路径、slab 创建、kmalloc 缓存族) | `mm/slub.c`、`mm/slab.h`、`mm/slab_common.c`、`include/linux/slab.h` |
+| 14 | [memory/14-mm-virtual-memory.md](./memory/14-mm-virtual-memory.md) | 虚拟内存(mm_struct/VMA、maple tree、per-VMA 锁、mmap/munmap/mprotect/mremap/madvise、fork/exit) | `mm/mmap.c`、`mm/vma.c`、`mm/vma_init.c`、`mm/mmap_lock.c`、`include/linux/mm_types.h`、`include/linux/mm.h`、`kernel/fork.c`、`fs/proc/task_mmu.c` |
+
+### 虚拟文件系统(VFS)(`vfs/`)
+
+| 序号 | 文档 | 主题 | 关键源码 |
+| ---- | ---- | ---- | -------- |
+| 15 | [vfs/15-vfs-inode.md](./vfs/15-vfs-inode.md) | VFS inode(struct inode、i_state 访问器、inode 哈希/LRU、iget_locked/iput 生命周期、脏化与回写、时间戳) | `fs/inode.c`、`fs/fs-writeback.c`、`include/linux/fs.h`、`include/linux/fs/super_types.h`、`fs/super.c`、`fs/attr.c`、`fs/stat.c` |
+| 16 | [vfs/16-vfs-dentry.md](./vfs/16-vfs-dentry.md) | VFS dentry(struct dentry、d_flags、dcache 哈希/树/LRU、RCU 查找、d_alloc_parallel 并行查找、d_splice_alias、dput/dentry_kill、d_move) | `fs/dcache.c`、`include/linux/dcache.h`、`fs/namei.c`、`fs/super.c` |
+| 17 | [vfs/17-vfs-file.md](./vfs/17-vfs-file.md) | VFS file(struct file、f_mode、file_operations、files_struct/fdtable、fdget 借用与克隆、file_ref、open/close/do_dentry_open、__fput) | `fs/file_table.c`、`fs/file.c`、`fs/open.c`、`fs/namei.c`、`include/linux/fs.h`、`include/linux/fdtable.h`、`include/linux/file.h`、`include/linux/file_ref.h` |
+| 18 | [vfs/18-vfs-read-write.md](./vfs/18-vfs-read-write.md) | VFS 文件读写(read/write/preadv 系统调用、kiocb/iov_iter、generic_file_read_iter/filemap_read、readahead、generic_perform_write/write_begin/write_end、脏页回写、O_DIRECT、ext4 实例) | `fs/read_write.c`、`mm/filemap.c`、`mm/readahead.c`、`mm/page-writeback.c`、`include/linux/fs.h`、`include/linux/uio.h`、`lib/iov_iter.c`、`fs/ext4/file.c`、`fs/ext4/inode.c` |
 
 ## 架构相关
 

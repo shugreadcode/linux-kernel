@@ -1368,8 +1368,8 @@ flowchart LR
 
 - 页表的建立、缺页填充的细节见 [11-mm-page-table.md](./11-mm-page-table.md);
 - 物理页的来源见 [12-mm-buddy.md](./12-mm-buddy.md);
-- `mm_struct` 在 `task_struct` 中的位置见 [06-task-struct.md](./06-task-struct.md);
-- fork 时的整体流程见 [04-process.md](./04-process.md)。
+- `mm_struct` 在 `task_struct` 中的位置见 [06-task-struct.md](../process/06-task-struct.md);
+- fork 时的整体流程见 [04-process.md](../process/04-process.md)。
 
 ## 7. 参考资料
 
@@ -1390,5 +1390,5 @@ flowchart LR
 
 - [11-mm-page-table.md](./11-mm-page-table.md) —— 页表:VMA 的"意图"如何变成 PTE
 - [12-mm-buddy.md](./12-mm-buddy.md) —— 伙伴系统:物理页的来源
-- [06-task-struct.md](./06-task-struct.md) —— `task_struct` 中的 `mm` / `active_mm`
-- [04-process.md](./04-process.md) —— fork/exit 时的地址空间处理
+- [06-task-struct.md](../process/06-task-struct.md) —— `task_struct` 中的 `mm` / `active_mm`
+- [04-process.md](../process/04-process.md) —— fork/exit 时的地址空间处理

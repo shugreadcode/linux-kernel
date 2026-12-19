@@ -319,4 +319,4 @@ $(obj)/bzImage: $(obj)/setup.bin $(obj)/vmlinux.bin FORCE
 - `Documentation/kbuild/headers_install.rst` —— 头文件安装
 - 相关文档:
   - [01-build.md](./01-build.md) —— 构建系统内部机制
-  - [00-boot.md](./00-boot.md) —— 启动协议与镜像头
+  - [00-boot.md](../boot/00-boot.md) —— 启动协议与镜像头

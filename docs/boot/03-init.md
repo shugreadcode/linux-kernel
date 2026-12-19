@@ -473,5 +473,5 @@ kernel_init() 返回 0
 - `include/linux/init.h` —— `__init`、`__initcall`、`module_init` 等宏的定义(八个等级的宏就在这个头文件里)
 - 相关文档:
   - [00-boot.md](./00-boot.md) —— 启动协议:bootloader 如何把控制权交给内核
-  - [01-build.md](./01-build.md) —— 构建系统:initcall 等级如何由链接脚本排布
-  - [02-make-targets.md](./02-make-targets.md) —— `make` 目标:如何构建 vmlinux 与 initramfs
+  - [01-build.md](../build/01-build.md) —— 构建系统:initcall 等级如何由链接脚本排布
+  - [02-make-targets.md](../build/02-make-targets.md) —— `make` 目标:如何构建 vmlinux 与 initramfs

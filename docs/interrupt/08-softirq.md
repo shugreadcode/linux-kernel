@@ -498,4 +498,4 @@ RT 内核的 `local_bh_disable()` 不能简单地改 `preempt_count`,因为**任
 - `kernel/softirq.c` —— 全部实现,注释质量很高
 - 相关文档:
   - [07-irq.md](./07-irq.md) —— 硬中断:软中断的上游
-  - [05-sched.md](./05-sched.md) —— `SCHED_SOFTIRQ` 与调度器的关系
+  - [05-sched.md](../process/05-sched.md) —— `SCHED_SOFTIRQ` 与调度器的关系

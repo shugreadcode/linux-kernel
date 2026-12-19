@@ -2,7 +2,7 @@
 
 架构文档放在 `docs/arch/<arch>/` 下,子目录名与源码树 `arch/` 下的目录名保持一致(`x86`、`arm64`、`arm`、`riscv` …)。
 
-架构文档与通用主题同名时,文件名尽量对应(如通用 `docs/00-boot.md` ↔ `docs/arch/x86/00-boot.md`),便于交叉引用。
+架构文档与通用主题同名时,文件名尽量对应(如通用 `docs/boot/00-boot.md` ↔ `docs/arch/x86/00-boot.md`),便于交叉引用。
 
 ## x86
 

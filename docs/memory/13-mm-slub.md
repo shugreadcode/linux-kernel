@@ -1433,7 +1433,7 @@ flowchart LR
 
 - SLUB 从伙伴系统拿页的路径见 [12-mm-buddy.md](./12-mm-buddy.md);
 - 页表页也走 `kmalloc()`/`alloc_pages()`,见 [11-mm-page-table.md](./11-mm-page-table.md);
-- 进程退出时 slab 对象的释放见 [04-process.md](./04-process.md)。
+- 进程退出时 slab 对象的释放见 [04-process.md](../process/04-process.md)。
 
 ## 7. 参考资料
 
@@ -1453,4 +1453,4 @@ flowchart LR
 
 - [12-mm-buddy.md](./12-mm-buddy.md) —— 伙伴系统:SLUB 的页来源
 - [11-mm-page-table.md](./11-mm-page-table.md) —— 页表页的分配
-- [04-process.md](./04-process.md) —— 进程生命周期中的内存释放
+- [04-process.md](../process/04-process.md) —— 进程生命周期中的内存释放

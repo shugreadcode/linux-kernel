@@ -95,7 +95,7 @@ struct kiocb {
 
 ### 2.4 `struct address_space` 与 `struct file_ra_state`
 
-- `address_space`(`include/linux/fs.h:471`):`host`(所属 inode)、`i_pages`(xarray,页缓存本体)、`nrpages`、`flags`(`AS_*`)、`wb_err`、`gfp_mask`、`invalidate_lock`(页缓存与磁盘块映射一致性的守卫,`filemap_invalidate_lock_shared()` 在读路径使用)、`i_mmap`/`i_mmap_rwsem`(mmap)、`writeback_index`、`a_ops`。详见 [15-vfs-inode.md](./15-vfs-inode.md) 与 [14-mm-virtual-memory.md](./14-mm-virtual-memory.md)。
+- `address_space`(`include/linux/fs.h:471`):`host`(所属 inode)、`i_pages`(xarray,页缓存本体)、`nrpages`、`flags`(`AS_*`)、`wb_err`、`gfp_mask`、`invalidate_lock`(页缓存与磁盘块映射一致性的守卫,`filemap_invalidate_lock_shared()` 在读路径使用)、`i_mmap`/`i_mmap_rwsem`(mmap)、`writeback_index`、`a_ops`。详见 [15-vfs-inode.md](./15-vfs-inode.md) 与 [14-mm-virtual-memory.md](../memory/14-mm-virtual-memory.md)。
 - `file_ra_state`(`include/linux/fs.h:1210`):`start`/`size`/`async_size` 描述当前 readahead 窗口,`ra_pages` 为最大窗口(bdi `read_ahead_kb`),`prev_pos` 记录上次读结束位置,`mmap_miss` 用于 mmap 缺页的 readahead 判定。它内嵌在 `struct file` 的 `f_ra` 中(见 [17-vfs-file.md](./17-vfs-file.md))。
 
 ## 3. 核心流程
@@ -540,7 +540,7 @@ ssize_t generic_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
 | 模块 | 关系 |
 | ---- | ---- |
 | 内存管理 | 页缓存 folio 的分配(`filemap_alloc_folio`)、LRU 活跃度(`folio_mark_accessed`)、`invalidate_lock`、`truncate_inode_pages()` 与读写的竞争、`balance_dirty_pages()` |
-| mmap | `filemap_fault()` 与 `filemap_read()` 共享同一页缓存;`mapping_writably_mapped()`/`flush_dcache_folio()` 处理别名(见 [14-mm-virtual-memory.md](./14-mm-virtual-memory.md)) |
+| mmap | `filemap_fault()` 与 `filemap_read()` 共享同一页缓存;`mapping_writably_mapped()`/`flush_dcache_folio()` 处理别名(见 [14-mm-virtual-memory.md](../memory/14-mm-virtual-memory.md)) |
 | 回写 | `__mark_inode_dirty()`、bdi flusher、`writeback_single_inode()`(见 [15-vfs-inode.md](./15-vfs-inode.md) 3.8) |
 | 块层 / iomap | `->read_folio`/`->readahead`/`->writepages`/`->direct_IO` 最终通过 `submit_bio()`;iomap 把文件偏移映射到块(`Documentation/filesystems/iomap/`) |
 | `struct file` | `fdget_pos()` 的 `f_pos_lock`、`f_mode`、`f_iocb_flags`、`f_ra`、`f_wb_err`(见 [17-vfs-file.md](./17-vfs-file.md)) |
@@ -559,4 +559,4 @@ ssize_t generic_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
 - `Documentation/admin-guide/sysctl/vm.rst` —— `dirty_ratio`、`dirty_background_ratio`、`dirtytime_expire_seconds`。
 - `Documentation/block/` 下关于 readahead(`read_ahead_kb`)的说明。
 - `mm/readahead.c` 文件头注释 —— readahead 窗口的设计。
-- 相关文档:[15-vfs-inode.md](./15-vfs-inode.md)、[16-vfs-dentry.md](./16-vfs-dentry.md)、[17-vfs-file.md](./17-vfs-file.md)、[14-mm-virtual-memory.md](./14-mm-virtual-memory.md)、[10-syscall.md](./10-syscall.md)。
+- 相关文档:[15-vfs-inode.md](./15-vfs-inode.md)、[16-vfs-dentry.md](./16-vfs-dentry.md)、[17-vfs-file.md](./17-vfs-file.md)、[14-mm-virtual-memory.md](../memory/14-mm-virtual-memory.md)、[10-syscall.md](../syscall/10-syscall.md)。

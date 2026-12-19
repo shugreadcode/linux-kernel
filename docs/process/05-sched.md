@@ -554,8 +554,8 @@ static bool update_deadline(struct cfs_rq *cfs_rq, struct sched_entity *se)
 - **负载均衡**:`kernel/sched/fair.c` 的 `sched_balance_*` 系列函数在 `sched_tick()` 末尾触发,或由 idle CPU 主动拉取。
 - **cgroup**:`CONFIG_FAIR_GROUP_SCHED` 让 `cfs_rq` 形成层级,`cpu.shares`/`cpu.weight` 通过 `reweight_entity()` 生效。
 - **cpufreq**:`kernel/sched/cpufreq_schedutil.c` 根据 PELT 的 utilization 申请频率。
-- **启动流程**:`rest_init()` 里 `schedule_preempt_disabled()` 是第一次调度,详见 [03-init.md](./03-init.md)。
-- **构建系统**:调度类的优先级由链接脚本 `SCHED_DATA` 排定,详见 [01-build.md](./01-build.md)。
+- **启动流程**:`rest_init()` 里 `schedule_preempt_disabled()` 是第一次调度,详见 [03-init.md](../boot/03-init.md)。
+- **构建系统**:调度类的优先级由链接脚本 `SCHED_DATA` 排定,详见 [01-build.md](../build/01-build.md)。
 
 ## 7. 参考资料
 
@@ -566,4 +566,4 @@ static bool update_deadline(struct cfs_rq *cfs_rq, struct sched_entity *se)
 - `Documentation/scheduler/sched-ext.rst` —— SCHED_EXT
 - 相关文档:
   - [04-process.md](./04-process.md) —— 进程管理:`task_struct` 的生命周期
-  - [03-init.md](./03-init.md) —— 第一次调度发生在哪里
+  - [03-init.md](../boot/03-init.md) —— 第一次调度发生在哪里

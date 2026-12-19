@@ -358,7 +358,7 @@ x86 协议里有两处"我支持到哪一版"的表达:
 - `Documentation/arch/riscv/boot.rst`、`Documentation/arch/riscv/boot-image-header.rst` —— RISC-V 启动要求与镜像头
 - `Documentation/admin-guide/efi-stub.rst` —— EFI Boot Stub
 - 相关文档:
-  - [arch/x86/00-boot.md](./arch/x86/00-boot.md)
-  - [arch/arm64/00-boot.md](./arch/arm64/00-boot.md)
-  - [arch/arm/00-boot.md](./arch/arm/00-boot.md)
-  - [arch/riscv/00-boot.md](./arch/riscv/00-boot.md)
+  - [arch/x86/00-boot.md](../arch/x86/00-boot.md)
+  - [arch/arm64/00-boot.md](../arch/arm64/00-boot.md)
+  - [arch/arm/00-boot.md](../arch/arm/00-boot.md)
+  - [arch/riscv/00-boot.md](../arch/riscv/00-boot.md)

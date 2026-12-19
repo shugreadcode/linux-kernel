@@ -496,5 +496,5 @@ prepare: prepare0
 - `Documentation/kbuild/reproducible-builds.rst` —— 可复现构建
 - `Documentation/kbuild/llvm.rst` —— 使用 LLVM 构建
 - 相关文档:
-  - [00-boot.md](./00-boot.md) —— 启动协议(镜像头里的 `init_size`、`kernel_alignment` 等字段都由构建系统生成)
-  - [arch/x86/00-boot.md](./arch/x86/00-boot.md) —— bzImage 由 `arch/x86/boot/Makefile` 用 `dd` + `cat` 拼接
+  - [00-boot.md](../boot/00-boot.md) —— 启动协议(镜像头里的 `init_size`、`kernel_alignment` 等字段都由构建系统生成)
+  - [arch/x86/00-boot.md](../arch/x86/00-boot.md) —— bzImage 由 `arch/x86/boot/Makefile` 用 `dd` + `cat` 拼接

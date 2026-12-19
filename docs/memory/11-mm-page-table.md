@@ -936,9 +936,9 @@ flowchart LR
 
 与现有文档的关系:
 
-- 进程/地址空间的创建与销毁见 [04-process.md](./04-process.md);
-- 用户态/内核态的特权级边界、PTI 的 CR3 切换见 [09-user-kernel.md](./09-user-kernel.md);
-- 启动阶段内核页表的建立(`early_top_pgt` → `init_top_pgt`)见 [arch/x86/00-boot.md](./arch/x86/00-boot.md) 与 [03-init.md](./03-init.md)。
+- 进程/地址空间的创建与销毁见 [04-process.md](../process/04-process.md);
+- 用户态/内核态的特权级边界、PTI 的 CR3 切换见 [09-user-kernel.md](../syscall/09-user-kernel.md);
+- 启动阶段内核页表的建立(`early_top_pgt` → `init_top_pgt`)见 [arch/x86/00-boot.md](../arch/x86/00-boot.md) 与 [03-init.md](../boot/03-init.md)。
 
 ## 7. 参考资料
 
@@ -957,7 +957,7 @@ flowchart LR
 
 ### 相关文档
 
-- [04-process.md](./04-process.md) —— 进程创建/退出时的页表生命周期
-- [09-user-kernel.md](./09-user-kernel.md) —— 特权级、PTI 与 CR3 切换
-- [03-init.md](./03-init.md) —— 启动后期的页表初始化
-- [arch/x86/00-boot.md](./arch/x86/00-boot.md) —— 早期页表(`early_top_pgt`)
+- [04-process.md](../process/04-process.md) —— 进程创建/退出时的页表生命周期
+- [09-user-kernel.md](../syscall/09-user-kernel.md) —— 特权级、PTI 与 CR3 切换
+- [03-init.md](../boot/03-init.md) —— 启动后期的页表初始化
+- [arch/x86/00-boot.md](../arch/x86/00-boot.md) —— 早期页表(`early_top_pgt`)

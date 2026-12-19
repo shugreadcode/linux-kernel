@@ -481,4 +481,4 @@ out:
 - `Documentation/filesystems/locking.rst` —— 各 `file_operations` 回调的锁约定。
 - `rust/kernel/file.rs` —— `fdget()`/`fput_light()` 借用模式的约束说明(Rust 侧注释,`fs/file.c:1178` 引用)。
 - `Documentation/admin-guide/sysctl/fs.rst` —— `file-max`、`file-nr`、`nr_open`。
-- 相关文档:[15-vfs-inode.md](./15-vfs-inode.md)、[16-vfs-dentry.md](./16-vfs-dentry.md)、[18-vfs-read-write.md](./18-vfs-read-write.md)、[04-process.md](./04-process.md)(fork/exit 对 files_struct 的处理)。
+- 相关文档:[15-vfs-inode.md](./15-vfs-inode.md)、[16-vfs-dentry.md](./16-vfs-dentry.md)、[18-vfs-read-write.md](./18-vfs-read-write.md)、[04-process.md](../process/04-process.md)(fork/exit 对 files_struct 的处理)。

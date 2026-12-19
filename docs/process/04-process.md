@@ -427,7 +427,7 @@ int sched_fork(u64 clone_flags, struct task_struct *p)
 - **namespace**:`copy_namespaces()` 处理 `CLONE_NEW*`;`exit_nsproxy_namespaces()` 退出。
 - **cgroup**:`cgroup_fork()` 把新任务挂进 cgroup;`cgroup_task_exit()` 退出。
 - **ptrace**:`copy_process()` 里的 `ptrace_init_task()`(`kernel/fork.c:2533`);`exit_notify()` 里的 `ptrace_release_task()`。
-- **启动流程**:[03-init.md](./03-init.md) 讲了 `rest_init()` 如何创建 1/2 号进程,那就是本文件里 `kernel_clone()` 的第一次应用。
+- **启动流程**:[03-init.md](../boot/03-init.md) 讲了 `rest_init()` 如何创建 1/2 号进程,那就是本文件里 `kernel_clone()` 的第一次应用。
 
 ## 7. 参考资料
 
@@ -438,4 +438,4 @@ int sched_fork(u64 clone_flags, struct task_struct *p)
 - `Documentation/scheduler/sched-eevdf.rst` —— 任务被挑选的算法(见 [05-sched.md](./05-sched.md))
 - 相关文档:
   - [05-sched.md](./05-sched.md) —— 调度器:`sched_fork()`/`wake_up_new_task()`/`do_task_dead()` 的另一面
-  - [03-init.md](./03-init.md) —— 0/1/2 号进程的由来
+  - [03-init.md](../boot/03-init.md) —— 0/1/2 号进程的由来

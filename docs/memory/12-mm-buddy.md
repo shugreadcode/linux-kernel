@@ -1169,8 +1169,8 @@ flowchart LR
 与现有文档的关系:
 
 - 页表页如何从伙伴系统分配见 [11-mm-page-table.md](./11-mm-page-table.md);
-- 进程退出时页表与匿名页如何回到伙伴系统见 [04-process.md](./04-process.md);
-- 启动阶段 `memblock` 如何过渡到伙伴系统见 [03-init.md](./03-init.md)。
+- 进程退出时页表与匿名页如何回到伙伴系统见 [04-process.md](../process/04-process.md);
+- 启动阶段 `memblock` 如何过渡到伙伴系统见 [03-init.md](../boot/03-init.md)。
 
 ## 7. 参考资料
 
@@ -1192,5 +1192,5 @@ flowchart LR
 ### 相关文档
 
 - [11-mm-page-table.md](./11-mm-page-table.md) —— 页表页的分配与释放
-- [04-process.md](./04-process.md) —— 进程生命周期中的内存回收
-- [03-init.md](./03-init.md) —— 启动阶段的内存初始化
+- [04-process.md](../process/04-process.md) —— 进程生命周期中的内存回收
+- [03-init.md](../boot/03-init.md) —— 启动阶段的内存初始化

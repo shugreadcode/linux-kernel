@@ -505,12 +505,12 @@ fail:
 
 ## 6. 与其他模块的交互
 
-- **中断子系统**:中断/异常也走类似的入口路径,`irqentry_enter()`/`irqentry_exit()`(`kernel/entry/common.c:109-163`)与系统调用的入口/出口是对称的 —— 见 [07-irq.md](./07-irq.md)。
-- **调度器**:`exit_to_user_mode_loop()` 里的 `schedule()` 是抢占发生的主要位置之一 —— 见 [05-sched.md](./05-sched.md)。
+- **中断子系统**:中断/异常也走类似的入口路径,`irqentry_enter()`/`irqentry_exit()`(`kernel/entry/common.c:109-163`)与系统调用的入口/出口是对称的 —— 见 [07-irq.md](../interrupt/07-irq.md)。
+- **调度器**:`exit_to_user_mode_loop()` 里的 `schedule()` 是抢占发生的主要位置之一 —— 见 [05-sched.md](../process/05-sched.md)。
 - **内存管理**:`access_ok()` 只检查范围,真正的映射靠缺页处理;PTI 影响整个页表布局。
 - **信号**:`_TIF_SIGPENDING` 在返回用户态前被处理,`arch_do_signal_or_restart()` 会修改 `pt_regs` 让用户态从信号处理函数开始执行。
 - **ptrace/seccomp**:`syscall_trace_enter()` 在系统调用分发前介入,可以改变系统调用号甚至直接拒绝。
-- **启动流程**:[03-init.md](./03-init.md) 里 `kernel_execve()` 之后的 `ret_from_fork()` 就是第一次"从内核态进入用户态"。
+- **启动流程**:[03-init.md](../boot/03-init.md) 里 `kernel_execve()` 之后的 `ret_from_fork()` 就是第一次"从内核态进入用户态"。
 
 ## 7. 参考资料
 
@@ -520,6 +520,6 @@ fail:
 - `include/linux/entry-common.h` —— 系统调用入口/出口的通用逻辑(注释质量极高)
 - `arch/x86/entry/entry_64.S` —— x86_64 的系统调用入口
 - 相关文档:
-  - [03-init.md](./03-init.md) —— 第一次进入用户态
-  - [07-irq.md](./07-irq.md) —— 中断入口与 `irqentry_enter()`
-  - [08-softirq.md](./08-softirq.md) —— 软中断与硬中断的关系
+  - [03-init.md](../boot/03-init.md) —— 第一次进入用户态
+  - [07-irq.md](../interrupt/07-irq.md) —— 中断入口与 `irqentry_enter()`
+  - [08-softirq.md](../interrupt/08-softirq.md) —— 软中断与硬中断的关系
