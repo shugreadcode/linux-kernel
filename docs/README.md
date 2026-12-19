@@ -15,7 +15,7 @@
 | [`process/`](./process/) | 进程 | 3 |
 | [`interrupt/`](./interrupt/) | 中断 | 2 |
 | [`syscall/`](./syscall/) | 系统调用与用户态/内核态 | 2 |
-| [`memory/`](./memory/) | 内存管理 | 4 |
+| [`memory/`](./memory/) | 内存管理 | 19 |
 | [`vfs/`](./vfs/) | 虚拟文件系统(VFS) | 7 |
 | [`sync/`](./sync/) | 并发同步(锁、RCU、工作队列) | 3 |
 | [`driver/`](./driver/) | 设备驱动(设备模型、探测、sysfs、platform、设备树、ACPI、电源管理、字符设备) | 9 |
@@ -64,6 +64,21 @@
 | 12 | [memory/12-mm-buddy.md](./memory/12-mm-buddy.md) | 伙伴系统(free_area×migratetype、PCP、水位线、expand/合并、fallback、慢路径回收压缩、初始化) | `mm/page_alloc.c`、`mm/page_alloc.h`、`include/linux/mmzone.h`、`include/linux/pageblock-flags.h`、`mm/mm_init.c`、`mm/page_isolation.c`、`mm/page_reporting.c` |
 | 13 | [memory/13-mm-slub.md](./memory/13-mm-slub.md) | SLUB 对象分配器(sheaf/barn 两级缓存、freelist_counters、分配/释放快慢路径、slab 创建、kmalloc 缓存族) | `mm/slub.c`、`mm/slab.h`、`mm/slab_common.c`、`include/linux/slab.h` |
 | 14 | [memory/14-mm-virtual-memory.md](./memory/14-mm-virtual-memory.md) | 虚拟内存(mm_struct/VMA、maple tree、per-VMA 锁、mmap/munmap/mprotect/mremap/madvise、fork/exit) | `mm/mmap.c`、`mm/vma.c`、`mm/vma_init.c`、`mm/mmap_lock.c`、`include/linux/mm_types.h`、`include/linux/mm.h`、`kernel/fork.c`、`fs/proc/task_mmu.c` |
+| 34 | [memory/34-mm-page-fault.md](./memory/34-mm-page-fault.md) | 缺页异常(CPU 异常入口、`handle_pte_fault` 分发、匿名/文件/swap/COW/NUMA/uffd、错误路径) | `arch/x86/mm/fault.c`、`mm/memory.c`、`mm/huge_memory.c`、`mm/swap_state.c`、`mm/userfaultfd.c` |
+| 35 | [memory/35-mm-page-cache.md](./memory/35-mm-page-cache.md) | 页缓存与回写(`address_space`/folio、filemap 查找/加入、预读、脏页标记、balance_dirty_pages、truncate) | `mm/filemap.c`、`mm/readahead.c`、`mm/page-writeback.c`、`mm/truncate.c` |
+| 36 | [memory/36-mm-rmap.md](./memory/36-mm-rmap.md) | 反向映射(anon_vma/chain、`address_space->i_mmap`、`try_to_unmap`、`page_vma_mapped_walk`、fork/rmap 生命周期) | `mm/rmap.c`、`mm/page_vma_mapped.c`、`include/linux/rmap.h` |
+| 37 | [memory/37-mm-reclaim.md](./memory/37-mm-reclaim.md) | LRU 与页面回收(lruvec/LRU 链表、kswapd、direct reclaim、`shrink_folio_list`、MGLRU、shrinker、workingset) | `mm/vmscan.c`、`mm/folio.c`、`mm/workingset.c`、`mm/shrinker.c`、`mm/list_lru.c` |
+| 38 | [memory/38-mm-swap.md](./memory/38-mm-swap.md) | 交换与 swap cache(`swp_entry_t`、swap 设备/slot、换出/换入、swap cache、zswap) | `mm/swapfile.c`、`mm/swap_state.c`、`mm/page_io.c`、`mm/zswap.c` |
+| 39 | [memory/39-mm-oom.md](./memory/39-mm-oom.md) | OOM killer(入口、`oom_badness` 选点、`oom_kill_process`、oom_reaper、memcg OOM) | `mm/oom_kill.c`、`mm/page_alloc.c`、`mm/memcontrol.c` |
+| 40 | [memory/40-mm-memcg.md](./memory/40-mm-memcg.md) | 内存 cgroup(page_counter 四档限制、计费/库存、按 cgroup 回收、memcg OOM、memory.stat、v1 兼容) | `mm/memcontrol.c`、`mm/memcontrol-v1.c`、`mm/page_counter.c`、`mm/vmscan.c` |
+| 41 | [memory/41-mm-thp.md](./memory/41-mm-thp.md) | 透明大页(THP 分配、PMD 映射、`__split_huge_pmd`、folio 拆分、khugepaged 塌缩、sysfs) | `mm/huge_memory.c`、`mm/khugepaged.c`、`include/linux/huge_mm.h` |
+| 42 | [memory/42-mm-vmalloc.md](./memory/42-mm-vmalloc.md) | vmalloc 与内核虚拟地址空间(vmap_area、vmalloc/vmap/vunmap、ioremap、memremap、execmem) | `mm/vmalloc.c`、`arch/x86/mm/ioremap.c`、`kernel/iomem.c`、`mm/execmem.c` |
+| 43 | [memory/43-mm-percpu.md](./memory/43-mm-percpu.md) | percpu 分配器(chunk/unit、embed/page first chunk、pcpu_alloc/free、balance、`per_cpu_ptr`) | `mm/percpu.c`、`mm/percpu-vm.c`、`include/linux/percpu.h` |
+| 44 | [memory/44-mm-numa.md](./memory/44-mm-numa.md) | NUMA 与内存策略(mempolicy 模式、`get_vma_policy`、mbind、NUMA balancing、memory tiers) | `mm/mempolicy.c`、`mm/memory-tiers.c`、`kernel/sched/fair.c`、`include/linux/mempolicy.h` |
+| 45 | [memory/45-mm-migration.md](./memory/45-mm-migration.md) | 页面迁移与压缩(migrate_pages、migration entry、compact_zone、CMA、热插拔迁移) | `mm/migrate.c`、`mm/compaction.c`、`mm/cma.c`、`mm/page_isolation.c` |
+| 46 | [memory/46-mm-memory-hotplug.md](./memory/46-mm-memory-hotplug.md) | 内存热插拔(add_memory、online/offline、memory_block sysfs、页隔离、altmap/memmap_on_memory) | `mm/memory_hotplug.c`、`mm/page_isolation.c`、`drivers/base/memory.c` |
+| 47 | [memory/47-mm-early-memory.md](./memory/47-mm-early-memory.md) | 早期内存管理(memblock 内存图/分配、sparsemem/mem_section、vmemmap、zone/pgdat 初始化、交给伙伴系统) | `mm/memblock.c`、`mm/sparse.c`、`mm/sparse-vmemmap.c`、`mm/mm_init.c`、`arch/x86/kernel/e820.c` |
+| 48 | [memory/48-mm-gup.md](./memory/48-mm-gup.md) | GUP(快路径 gup_fast、慢路径 `__get_user_pages`、FOLL_*、pin/get 语义、refcount) | `mm/gup.c`、`include/linux/mm.h`、`include/linux/page_ref.h` |
 
 ### 虚拟文件系统(VFS)(`vfs/`)
 
