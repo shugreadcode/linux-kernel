@@ -17,7 +17,7 @@
 | [`syscall/`](./syscall/) | 系统调用与用户态/内核态 | 2 |
 | [`memory/`](./memory/) | 内存管理 | 19 |
 | [`vfs/`](./vfs/) | 虚拟文件系统(VFS) | 7 |
-| [`sync/`](./sync/) | 并发同步(锁、RCU、工作队列) | 3 |
+| [`sync/`](./sync/) | 并发同步(锁、RCU、工作队列、等待队列、完成量/信号量、读写锁、seqlock、futex、原子与内存屏障、per-CPU 同步、ww_mutex、membarrier) | 12 |
 | [`driver/`](./driver/) | 设备驱动(设备模型、探测、sysfs、platform、设备树、ACPI、电源管理、字符设备) | 9 |
 
 ### 启动(`boot/`)
@@ -99,6 +99,15 @@
 | 19 | [sync/19-lock.md](./sync/19-lock.md) | 锁机制(qspinlock/MCS 排队、spinlock 的 irqsave/bh/irq 变体、mutex 快慢路径与 handoff、rtmutex 优先级继承、lockdep 死锁检测、PREEMPT_RT 差异) | `kernel/locking/qspinlock.c`、`kernel/locking/mutex.c`、`kernel/locking/rtmutex.c`、`kernel/locking/lockdep.c`、`include/linux/spinlock_types.h`、`include/linux/mutex_types.h`、`include/linux/lockdep_types.h` |
 | 20 | [sync/20-rcu.md](./sync/20-rcu.md) | RCU(读侧临界区、`rcu_assign_pointer`/`rcu_dereference`、`rcu_segcblist` 四段回调、`rcu_node` 组合树与 QS 上报、GP kthread 状态机、加速宽限期、SRCU) | `kernel/rcu/tree.c`、`kernel/rcu/tree_plugin.h`、`kernel/rcu/rcu_segcblist.c`、`kernel/rcu/srcutree.c`、`include/linux/rcupdate.h`、`include/linux/rcu_segcblist.h`、`include/linux/rcu_node_tree.h` |
 | 21 | [sync/21-workqueue.md](./sync/21-workqueue.md) | 工作队列(cmwq、`work_struct->data` 位域、`worker_pool`/`pool_workqueue`/`worker`、max_active 与 inactive_works、flush 颜色机制、cancel_work_sync、rescuer、BH 队列) | `kernel/workqueue.c`、`include/linux/workqueue.h`、`include/linux/workqueue_types.h`、`kernel/workqueue_internal.h` |
+| 49 | [sync/49-wait-queue.md](./sync/49-wait-queue.md) | 等待队列与唤醒(`wait_queue_head`/`swait`/`wait_bit` 三套队列、`wait_queue_entry` 与 `WQ_FLAG_*`、`wait_event` 宏族、exclusive/priority 唤醒、`wake_q` 延迟唤醒、`wait_on_bit`/`wait_var_event`) | `include/linux/wait.h`、`include/linux/swait.h`、`include/linux/wait_bit.h`、`include/linux/sched/wake_q.h`、`kernel/sched/wait.c`、`kernel/sched/swait.c`、`kernel/sched/wait_bit.c` |
+| 50 | [sync/50-completion-semaphore.md](./sync/50-completion-semaphore.md) | 完成量与信号量(`struct completion` 与 `swait`、`complete`/`complete_all`、`wait_for_completion` 族与 `try_wait_for_completion`;`struct semaphore`、`down` 族、`up` 的 FIFO 交接、中断上下文规则、与 mutex 的选型) | `include/linux/completion.h`、`kernel/sched/completion.c`、`include/linux/semaphore.h`、`kernel/locking/semaphore.c` |
+| 51 | [sync/51-rwlock-rwsem.md](./sync/51-rwlock-rwsem.md) | 读写锁与读写信号量(qrwlock 的 `cnts` 编码与读写快慢路径、`rw_semaphore` 的 count 位域/owner/乐观自旋/handoff/读者批量唤醒、`downgrade_write`、percpu_rw_semaphore 的 `rcu_sync` + `block` 排空、RT 的 rwbase_rt) | `include/asm-generic/qrwlock.h`、`kernel/locking/qrwlock.c`、`include/linux/rwsem.h`、`kernel/locking/rwsem.c`、`include/linux/percpu-rwsem.h`、`kernel/locking/percpu-rwsem.c` |
+| 52 | [sync/52-seqlock.md](./sync/52-seqlock.md) | 序列锁(`seqcount_t`/`seqlock_t`/`seqcount_latch_t`、奇偶序列号与 `smp_rmb`/`smp_wmb` 配对、带关联锁的 `seqcount_LOCKNAME_t`、PREEMPT_RT 读者让路、latch 双副本切换) | `include/linux/seqlock.h`、`include/linux/seqlock_types.h` |
+| 53 | [sync/53-futex.md](./sync/53-futex.md) | futex(futex word、`union futex_key` 与 GUP、全局/per-mm 私有哈希表、`FUTEX_WAIT`/`WAKE` 的锁序、requeue、PI futex 与 rtmutex、robust list、`FUTEX_ROBUST_UNLOCK`、futex2 系统调用) | `kernel/futex/core.c`、`kernel/futex/waitwake.c`、`kernel/futex/requeue.c`、`kernel/futex/pi.c`、`kernel/futex/syscalls.c`、`include/linux/futex.h`、`include/uapi/linux/futex.h` |
+| 54 | [sync/54-atomic-barrier.md](./sync/54-atomic-barrier.md) | 原子操作、引用计数与内存屏障(`atomic_t` 族与 x86 `lock` 前缀、四种 ordering 变体、`smp_mb`/acquire-release/控制依赖、`refcount_t` 饱和语义、kref、percpu_ref 的 percpu→atomic 切换) | `include/linux/atomic.h`、`arch/x86/include/asm/atomic.h`、`arch/x86/include/asm/cmpxchg.h`、`include/asm-generic/barrier.h`、`include/linux/refcount.h`、`include/linux/percpu-refcount.h`、`lib/percpu-refcount.c` |
+| 55 | [sync/55-percpu-sync.md](./sync/55-percpu-sync.md) | per-CPU 同步:local_lock 与 percpu-refcount(非 RT 的 `preempt_disable` 实现、RT 的 per-CPU spinlock、`local_trylock` 的 NMI 安全、`preempt_count` 位域、`percpu_ref` 的 percpu→atomic→dead 状态机与 RCU 汇总) | `include/linux/local_lock.h`、`include/linux/local_lock_internal.h`、`include/linux/preempt.h`、`include/linux/percpu-refcount.h`、`lib/percpu-refcount.c` |
+| 56 | [sync/56-ww-mutex.md](./sync/56-ww-mutex.md) | ww_mutex 事务锁(`ww_class`/`ww_acquire_ctx`/`ww_mutex`、stamp 排序、Wait-Die 与 Wound-Wait、`__ww_mutex_add_waiter`/`check_kill`/`wound`、快路径竞争、RT 的 rtmutex 变体、dma-resv 使用) | `include/linux/ww_mutex.h`、`kernel/locking/ww_mutex.h`、`kernel/locking/mutex.c`、`kernel/locking/ww_rt_mutex.c`、`include/linux/dma-resv.h` |
+| 57 | [sync/57-membarrier.md](./sync/57-membarrier.md) | membarrier 跨线程内存屏障(`membarrier(2)` 命令、`mm->membarrier_state`/`rq->membarrier_state`、注册与 runqueue 同步、`GLOBAL` 的 `synchronize_rcu`、expedited IPI、SYNC_CORE/RSEQ、内存序场景) | `include/uapi/linux/membarrier.h`、`include/linux/sched/mm.h`、`kernel/sched/membarrier.c`、`kernel/sched/sched.h` |
 
 ### 设备驱动(`driver/`)
 

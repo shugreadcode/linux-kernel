@@ -1023,3 +1023,4 @@ static void insert_wq_barrier(struct pool_workqueue *pwq,
 - [08-softirq.md](../interrupt/08-softirq.md) —— 软中断:BH 队列的入口
 - [07-irq.md](../interrupt/07-irq.md) —— 硬中断:中断下半部的选型
 - [05-sched.md](../process/05-sched.md) —— 调度器:`kworker` 与 `nr_running`
+- [49-wait-queue.md](./49-wait-queue.md) —— 等待队列:`flush_work()` 的睡眠与唤醒

@@ -402,7 +402,7 @@ inval:
                     │  mmap 区(默认自顶向下)        │  ← mm->mmap_base
                     │  ↓ 库、匿名映射、共享内存      │
                     ├──────────────────────────────┤
-                    │  [stack](rw-)  ↓ 向下增长     │  ← mm->start_stack
+                    │  [stack] (rw-)  ↓ 向下增长     │  ← mm->start_stack
                     │  [vvar] / [vdso]             │
 0x00007ffffffff000  └──────────────────────────────┘  TASK_SIZE_MAX
                     ║═══════ 非规范地址空洞 ═════════║

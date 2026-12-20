@@ -682,3 +682,6 @@ static inline int srcu_read_lock(struct srcu_struct *ssp)
 - [08-softirq.md](../interrupt/08-softirq.md) —— 软中断:`RCU_SOFTIRQ` 的位置
 - [05-sched.md](../process/05-sched.md) —— 调度器:上下文切换与 QS
 - [16-vfs-dentry.md](../vfs/16-vfs-dentry.md) —— VFS dentry:RCU 无锁查找
+- [49-wait-queue.md](./49-wait-queue.md) —— 等待队列:`wake_q` 与延迟唤醒
+- [54-atomic-barrier.md](./54-atomic-barrier.md) —— 原子操作与内存屏障:RCU 发布/订阅的底层
+- [55-percpu-sync.md](./55-percpu-sync.md) —— percpu-refcount:基于 RCU 的模式切换

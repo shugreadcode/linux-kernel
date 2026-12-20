@@ -718,6 +718,13 @@ void __sched rt_spin_lock(spinlock_t *lock) __acquires(RCU)
 
 - [20-rcu.md](./20-rcu.md) —— RCU:读侧无锁与宽限期
 - [21-workqueue.md](./21-workqueue.md) —— 工作队列:cmwq 与延迟执行
+- [49-wait-queue.md](./49-wait-queue.md) —— 等待队列:锁释放后的延迟唤醒
+- [50-completion-semaphore.md](./50-completion-semaphore.md) —— 完成量与信号量:可睡眠同步原语
+- [51-rwlock-rwsem.md](./51-rwlock-rwsem.md) —— 读写锁:qrwlock/rwsem 的快慢路径
+- [52-seqlock.md](./52-seqlock.md) —— 序列锁:读侧无锁重试
+- [54-atomic-barrier.md](./54-atomic-barrier.md) —— 原子操作与内存屏障
+- [55-percpu-sync.md](./55-percpu-sync.md) —— local_lock 与 percpu-refcount
+- [56-ww-mutex.md](./56-ww-mutex.md) —— ww_mutex:事务锁与死锁避免
 - [07-irq.md](../interrupt/07-irq.md) —— 硬中断:中断上下文的锁约定
 - [08-softirq.md](../interrupt/08-softirq.md) —— 软中断:下半部与锁的关系
 - [05-sched.md](../process/05-sched.md) —— 调度器:`rq->lock` 与 `pi_lock`
