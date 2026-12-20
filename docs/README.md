@@ -12,7 +12,7 @@
 | ---- | ---- | ------ |
 | [`boot/`](./boot/) | 启动 | 2 |
 | [`build/`](./build/) | 构建系统 | 2 |
-| [`process/`](./process/) | 进程 | 3 |
+| [`process/`](./process/) | 进程 | 8 |
 | [`interrupt/`](./interrupt/) | 中断 | 2 |
 | [`syscall/`](./syscall/) | 系统调用与用户态/内核态 | 2 |
 | [`memory/`](./memory/) | 内存管理 | 19 |
@@ -41,6 +41,11 @@
 | 04 | [process/04-process.md](./process/04-process.md) | 进程管理与生命周期(task_struct、fork/clone、exit、zombie 回收) | `include/linux/sched.h`、`kernel/fork.c`、`kernel/exit.c`、`init/init_task.c` |
 | 05 | [process/05-sched.md](./process/05-sched.md) | 进程调度器(sched_class 分层、EEVDF、pick_next_task、context_switch) | `kernel/sched/core.c`、`kernel/sched/fair.c`、`kernel/sched/sched.h`、`include/asm-generic/vmlinux.lds.h` |
 | 06 | [process/06-task-struct.md](./process/06-task-struct.md) | task_struct 结构体(布局、字段分区、锁归属、生命周期) | `include/linux/sched.h`、`kernel/fork.c`、`arch/x86/include/asm/processor.h`、`include/linux/compiler_types.h` |
+| 58 | [process/58-signal.md](./process/58-signal.md) | 信号(两套 pending 队列、`__send_signal_locked`/`complete_signal`、`get_signal` 投递与 job control、系统调用重启、`do_group_exit`) | `kernel/signal.c`、`include/linux/sched/signal.h`、`include/linux/signal_types.h`、`include/linux/sched/jobctl.h`、`kernel/exit.c`、`arch/x86/kernel/signal.c` |
+| 59 | [process/59-namespace.md](./process/59-namespace.md) | 命名空间(`nsproxy`、八种 ns、`copy_namespaces`/`create_new_namespaces`、`unshare`/`setns` 两段式、PID ns 的延迟生效、user ns 映射) | `kernel/nsproxy.c`、`include/linux/nsproxy.h`、`include/linux/ns/ns_common_types.h`、`kernel/pid_namespace.c`、`kernel/user_namespace.c`、`fs/proc/namespaces.c`、`fs/nsfs.c` |
+| 60 | [process/60-ptrace.md](./process/60-ptrace.md) | ptrace(attach 与 `__ptrace_may_access`、`PT_SEIZED`、`ptrace_stop` 四种停止、`ptrace_event` 与 fork 继承、`ptrace_request` 分发、seccomp 接缝) | `kernel/ptrace.c`、`include/linux/ptrace.h`、`kernel/signal.c`、`kernel/fork.c`、`kernel/seccomp.c`、`arch/x86/kernel/ptrace.c` |
+| 61 | [process/61-cred.md](./process/61-cred.md) | 凭证与权限(`struct cred` 与 COW、五个 capability 集、`copy_creds`/`prepare_creds`/`commit_creds`、setuid 族规则、`cap_capable_helper` 的 ns 遍历、exec 凭据公式) | `include/linux/cred.h`、`kernel/cred.c`、`kernel/sys.c`、`kernel/capability.c`、`security/commoncap.c`、`fs/exec.c` |
+| 62 | [process/62-kthread.md](./process/62-kthread.md) | 内核线程(`kthread_create`/`kthreadd` 三方握手、`kthread_stop`/`kthread_park` 与 `TASK_PARKED`、绑定与亲和、`kthread_use_mm`、smpboot per-CPU 线程、kthread_worker) | `kernel/kthread.c`、`include/linux/kthread.h`、`kernel/smpboot.c`、`include/linux/smpboot.h`、`init/main.c`、`kernel/workqueue.c` |
 
 ### 中断(`interrupt/`)
 

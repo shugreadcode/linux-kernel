@@ -567,3 +567,4 @@ static bool update_deadline(struct cfs_rq *cfs_rq, struct sched_entity *se)
 - 相关文档:
   - [04-process.md](./04-process.md) —— 进程管理:`task_struct` 的生命周期
   - [03-init.md](../boot/03-init.md) —— 第一次调度发生在哪里
+  - [62-kthread.md](./62-kthread.md) —— `TASK_PARKED` 与 per-CPU 内核线程、idle 任务如何复用调度器

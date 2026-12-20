@@ -451,9 +451,12 @@ int arch_dup_task_struct(struct task_struct *dst, struct task_struct *src)
 - **调度器**:`sched_class`、四个 `sched_entity`、`prio` 系列、`on_rq`/`on_cpu` —— 见 [05-sched.md](./05-sched.md)。
 - **进程生命周期**:fork 时如何初始化、exit 时如何清理 —— 见 [04-process.md](./04-process.md)。
 - **内存管理**:`mm`/`active_mm` 指向 `mm_struct`,`memcg_nr_pages_over_high`、`memcg_in_oom` 等与 memcg 联动。
-- **信号**:`signal`/`sighand`/`blocked`/`pending` 四个字段构成信号子系统的任务侧视图。
+- **信号**:`signal`/`sighand`/`blocked`/`pending` 四个字段构成信号子系统的任务侧视图,见 [58-signal.md](./58-signal.md)。
 - **VFS**:`fs`/`files` 两个指针,加上 `nameidata`、`comm`。
-- **namespace**:`nsproxy` 指向 `nsproxy` 结构,包含 mnt/pid/net/user 等 6 种 namespace。
+- **namespace**:`nsproxy` 指向 `nsproxy` 结构,包含 mnt/uts/ipc/pid/net/time/cgroup 八种 namespace;user ns 挂在 `cred->user_ns`,见 [59-namespace.md](./59-namespace.md)。
+- **凭据与权限**:`real_cred`/`cred`/`ptracer_cred` 三个指针与 COW 规则,见 [61-cred.md](./61-cred.md)。
+- **ptrace**:`ptrace`/`ptraced`/`ptrace_entry`/`exit_code`/`last_siginfo`,见 [60-ptrace.md](./60-ptrace.md)。
+- **内核线程**:`PF_KTHREAD` 与 `worker_private`(指向 `struct kthread`),idle 任务也复用它,见 [62-kthread.md](./62-kthread.md)。
 - **cgroup**:`cgroups`(`css_set`)与 `cg_list`,迁移时需要 `alloc_lock`。
 - **NUMA**:`mempolicy` + `numa_*` 一大组字段支撑自动负载均衡。
 - **调试设施**:lockdep、KASAN、KCSAN、KCOV、fgraph 都在这里挂了自己的状态。
@@ -468,3 +471,4 @@ int arch_dup_task_struct(struct task_struct *dst, struct task_struct *src)
 - 相关文档:
   - [04-process.md](./04-process.md) —— `task_struct` 的生命周期
   - [05-sched.md](./05-sched.md) —— 调度相关字段的使用
+  - [58-signal.md](./58-signal.md)、[59-namespace.md](./59-namespace.md)、[60-ptrace.md](./60-ptrace.md)、[61-cred.md](./61-cred.md)、[62-kthread.md](./62-kthread.md) —— 各字段所属子系统

@@ -423,10 +423,11 @@ int sched_fork(u64 clone_flags, struct task_struct *p)
 - **调度器**:`sched_fork()` 选调度类、`wake_up_new_task()` 入队、`do_task_dead()` 出队 —— 详见 [05-sched.md](./05-sched.md)。
 - **内存管理**:`copy_mm()` → `dup_mm()` 建立 COW;`exit_mm()` 释放最后一个引用。
 - **文件系统**:`copy_fs()`/`copy_files()` 决定是否共享;`execve()` 时会 `unshare_files()`(见 `fs/exec.c` 的 `begin_new_exec()`)。
-- **信号**:`copy_signal()` 共享 `sighand`;`exit_notify()` 给父进程发 `SIGCHLD`;`do_wait()` 在 `wait_chldexit` 上睡眠。
-- **namespace**:`copy_namespaces()` 处理 `CLONE_NEW*`;`exit_nsproxy_namespaces()` 退出。
+- **信号**:`copy_signal()` 共享 `sighand`;`exit_notify()` 给父进程发 `SIGCHLD`;`do_wait()` 在 `wait_chldexit` 上睡眠。详见 [58-signal.md](./58-signal.md)。
+- **namespace**:`copy_namespaces()` 处理 `CLONE_NEW*`;`exit_nsproxy_namespaces()` 退出。详见 [59-namespace.md](./59-namespace.md)。
 - **cgroup**:`cgroup_fork()` 把新任务挂进 cgroup;`cgroup_task_exit()` 退出。
-- **ptrace**:`copy_process()` 里的 `ptrace_init_task()`(`kernel/fork.c:2533`);`exit_notify()` 里的 `ptrace_release_task()`。
+- **ptrace**:`copy_process()` 里的 `ptrace_init_task()`(`kernel/fork.c:2533`);`exit_notify()` 里的 `ptrace_release_task()`。详见 [60-ptrace.md](./60-ptrace.md)。
+- **凭据**:`copy_creds()` 在 `copy_process()` 里先于 `copy_namespaces()` 执行,`__put_task_struct()` 里 `exit_creds()` 释放。详见 [61-cred.md](./61-cred.md)。
 - **启动流程**:[03-init.md](../boot/03-init.md) 讲了 `rest_init()` 如何创建 1/2 号进程,那就是本文件里 `kernel_clone()` 的第一次应用。
 
 ## 7. 参考资料
@@ -439,3 +440,8 @@ int sched_fork(u64 clone_flags, struct task_struct *p)
 - 相关文档:
   - [05-sched.md](./05-sched.md) —— 调度器:`sched_fork()`/`wake_up_new_task()`/`do_task_dead()` 的另一面
   - [03-init.md](../boot/03-init.md) —— 0/1/2 号进程的由来
+  - [58-signal.md](./58-signal.md) —— 信号:`exit_signals()`、`do_wait()` 的唤醒来源
+  - [59-namespace.md](./59-namespace.md) —— `copy_namespaces()` 的决策树
+  - [60-ptrace.md](./60-ptrace.md) —— `ptrace_init_task()`/`ptrace_release_task()` 的另一面
+  - [61-cred.md](./61-cred.md) —— `copy_creds()`/`exit_creds()`
+  - [62-kthread.md](./62-kthread.md) —— `kernel_thread()` 创建的内核线程如何运行
