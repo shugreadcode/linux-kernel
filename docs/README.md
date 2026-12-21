@@ -12,6 +12,7 @@
 | ---- | ---- | ------ |
 | [`boot/`](./boot/) | 启动 | 2 |
 | [`build/`](./build/) | 构建系统 | 2 |
+| [`module/`](./module/) | 内核模块(整体架构、Kbuild 编译流水线、加载器 `load_module()`、`do_init_module()` 运行、模块参数、卸载、`request_module()` 自动加载;`.ko` 文件格式:ELF 节布局、特殊节、签名尾部) | 2 |
 | [`process/`](./process/) | 进程 | 8 |
 | [`interrupt/`](./interrupt/) | 中断 | 2 |
 | [`syscall/`](./syscall/) | 系统调用与用户态/内核态 | 2 |
@@ -35,6 +36,13 @@
 | ---- | ---- | ---- | -------- |
 | 01 | [build/01-build.md](./build/01-build.md) | 内核构建系统(Kconfig + Kbuild,递归 make 与增量编译) | `Makefile`、`Kbuild`、`scripts/Makefile.build`、`scripts/Kbuild.include`、`scripts/kconfig/` |
 | 02 | [build/02-make-targets.md](./build/02-make-targets.md) | make 目标清单与定义位置(配置/构建/模块/安装/打包/架构镜像) | `Makefile`、`scripts/kconfig/Makefile`、`scripts/Makefile.package`、`arch/*/Makefile` |
+
+### 内核模块(`module/`)
+
+| 序号 | 文档 | 主题 | 关键源码 |
+| ---- | ---- | ---- | -------- |
+| 00 | [module/00-module-overview.md](./module/00-module-overview.md) | 内核模块:整体架构、编译、加载与运行(`struct module`/`module_state`/`mod_mem_type`、`obj-m` 四段流水线(编译 → modpost → `ld -r` → `modules_install`)、`init_module(2)`/`finit_module(2)` → `load_module()` 十七步、符号解析与 CRC/vermagic、签名与 taint、`do_init_module()` 与 init 节释放、`module_param()` 三条来源、`delete_module(2)` 与引用计数、`request_module()` → `modprobe`、Kconfig 与运行期开关、编译/加载/卸载实践与排错) | `kernel/module/main.c`、`kernel/module/kmod.c`、`kernel/module/signing.c`、`kernel/module/version.c`、`kernel/module/strict_rwx.c`、`kernel/module/sysfs.c`、`kernel/module/procfs.c`、`include/linux/module.h`、`include/linux/moduleparam.h`、`include/linux/init.h`、`kernel/params.c`、`scripts/Makefile.build`、`scripts/Makefile.lib`、`scripts/Makefile.modpost`、`scripts/Makefile.modfinal`、`scripts/Makefile.modinst`、`scripts/mod/modpost.c`、`scripts/module.lds.S`、`arch/x86/kernel/module.c` |
+| 01 | [module/01-ko-elf-format.md](./module/01-ko-elf-format.md) | `.ko` 文件格式(ET_REL 可重定位 ELF、`.gnu.linkonce.this_module`/`struct module` 初值、`.modinfo` 的 `tag=value` 与 `vermagic` 组成、`__versions`/`__version_ext_*`、`__param`、`__ksymtab`/`__kcrctab`/`__kflagstab` 的 PREL32 布局、`.data..percpu`、符号与 RELA 重定位、签名尾部 `module_signature` 与标记、整文件压缩、`elf_validity_*` 校验链、`__layout_sections()` 节归类、modpost 构建期检查、readelf 实测与排错) | `kernel/module/main.c`、`kernel/module/internal.h`、`kernel/module/signing.c`、`kernel/module_signature.c`、`kernel/module/version.c`、`include/linux/module.h`、`include/linux/moduleparam.h`、`include/linux/export.h`、`include/linux/export-internal.h`、`include/linux/vermagic.h`、`include/uapi/linux/module_signature.h`、`scripts/module.lds.S`、`scripts/module-common.c`、`scripts/mod/modpost.c`、`scripts/mod/file2alias.c`、`scripts/sign-file.c`、`arch/x86/kernel/module.c` |
 
 ### 进程(`process/`)
 
