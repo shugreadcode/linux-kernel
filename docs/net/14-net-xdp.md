@@ -241,7 +241,7 @@ bpf_net_context(每任务,net_rx_action()/busy_poll/do_xdp_generic/cpu_map/test_
 | `BPF_PROG_TYPE_XDP` | `xdp_md` / `xdp_buff` | 驱动 poll(§3.2)或 `do_xdp_generic()`(§3.3);cpumap/devmap 二次运行;`ndo_xdp_xmit` 前的 DEVMAP 程序 | 读写裸帧、五类动作、redirect、AF_XDP | 本文 |
 | `BPF_PROG_TYPE_SOCKET_FILTER` | `__sk_buff` / `sk_buff` | `sk_filter_trim_cap()`(§3.10)、reuseport 选择(`sk_reuseport`) | 只读包、裁剪、丢弃 | [04](./04-net-socket.md) |
 | `BPF_PROG_TYPE_SCHED_CLS` / `SCHED_ACT` | `__sk_buff` / `sk_buff` | `cls_bpf_classify()`(`net/sched/cls_bpf.c:81`)、`tcf_bpf_act()`(`net/sched/act_bpf.c:35`);tcx 链 `sch_handle_ingress/egress()` | 读写包、改 mark/priority、redirect、encap | [12](./12-net-sched.md) |
-| `BPF_PROG_TYPE_CGROUP_SKB` | `__sk_buff` / `sk_buff` | `BPF_CGROUP_RUN_PROG_INET_INGRESS()`(`net/core/filter.c:152`,在 socket 过滤器之前)/ `INET_EGRESS()`(`net/ipv4/ip_output.c:321`) | 读包、改 `mark`/`priority`,返回 0 丢弃 / 1 放行 | cgroup 文档 |
+| `BPF_PROG_TYPE_CGROUP_SKB` | `__sk_buff` / `sk_buff` | `BPF_CGROUP_RUN_PROG_INET_INGRESS()`(`net/core/filter.c:152`,在 socket 过滤器之前)/ `INET_EGRESS()`(`net/ipv4/ip_output.c:321`) | 读包、改 `mark`/`priority`,返回 0 丢弃 / 1 放行 | [ebpf/08](../ebpf/08-ebpf-cgroup-lsm.md) |
 | `BPF_PROG_TYPE_SOCK_OPS` | `bpf_sock_ops` / `bpf_sock_ops_kern` | TCP 事件回调 `BPF_CGROUP_RUN_PROG_SOCK_OPS_SK()`(如 `net/ipv4/tcp_output.c:521`) | 观察/调节 TCP 参数、sockmap 管理 | [09](./09-net-tcp.md) |
 | `BPF_PROG_TYPE_SK_LOOKUP` | `bpf_sk_lookup` / `bpf_sk_lookup_kern` | `bpf_sk_lookup_run_v4/v6()`(`include/linux/filter.h:1795`),由 `__inet_lookup_listener()`/UDP 查找调用 | 选择监听 socket | [09](./09-net-tcp.md)、[11](./11-net-udp.md) |
 | `BPF_PROG_TYPE_SK_SKB` / `SK_MSG` | `__sk_buff` / `sk_msg` | sockmap/skmsg:`sock_map_redirect()`、`sk_psock` 收发路径(`net/core/sock_map.c`、`net/core/skmsg.c`) | 四层转发、加速 | `Documentation/bpf/map_sockmap.rst` |
@@ -250,7 +250,7 @@ bpf_net_context(每任务,net_rx_action()/busy_poll/do_xdp_generic/cpu_map/test_
 | `BPF_PROG_TYPE_NETFILTER` | `bpf_nf_ctx` / `nf_hook_state` | `nf_hook_run_bpf()`(`net/netfilter/nf_bpf_link.c:11`),`bpf_nf_link_attach()`(`:210`) | 在 netfilter 钩子点上丢包/改包 | [13](./13-net-netfilter.md) |
 | `bpf_sk_storage` | — | `bpf_sk_storage_get()` 等(`net/core/bpf_sk_storage.c`),随 socket 生命周期 | 每 socket 键值存储 | `Documentation/bpf/map_sk_storage.rst` |
 
-通用执行原语:`__bpf_prog_run()`(`include/linux/filter.h:756`,经 `BPF_DISPATCHER_FUNC(type)` 可直接尾跳到同类型程序,绕过 retpoline)、`bpf_prog_run()`(`:784`)、`bpf_prog_run_pin_on_cpu()`(`:797`,可抢占上下文用 `migrate_disable()` 钉住 CPU)、`bpf_prog_run_array()`(`include/linux/bpf.h:2653`,cgroup/tracing 多程序链)。7.3.9 **没有** `BPF_PROG_RUN` 宏,旧文档里的 `BPF_PROG_RUN(prog, ctx)` 对应今天的 `bpf_prog_run(prog, ctx)`。
+通用执行原语:`__bpf_prog_run()`(`include/linux/filter.h:756`,经 `BPF_DISPATCHER_FUNC(type)` 可直接尾跳到同类型程序,绕过 retpoline)、`bpf_prog_run()`(`:784`)、`bpf_prog_run_pin_on_cpu()`(`:797`,可抢占上下文用 `migrate_disable()` 钉住 CPU)、`bpf_prog_run_array()`(`include/linux/bpf.h:2653`,cgroup/tracing 多程序链)。7.3.9 **没有** `BPF_PROG_RUN` 宏,旧文档里的 `BPF_PROG_RUN(prog, ctx)` 对应今天的 `bpf_prog_run(prog, ctx)`。 eBPF 侧的整体架构、verifier、map、运行时与各钩子的接入机制见 [ebpf/00-ebpf-overview.md](../ebpf/00-ebpf-overview.md)(网络钩子的 verifier/ctx 转换细节见 [ebpf/07-ebpf-network.md](../ebpf/07-ebpf-network.md))。
 
 ## 4. 关键代码走读
 

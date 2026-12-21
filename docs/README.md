@@ -17,6 +17,7 @@
 | [`syscall/`](./syscall/) | 系统调用与用户态/内核态 | 2 |
 | [`memory/`](./memory/) | 内存管理 | 19 |
 | [`vfs/`](./vfs/) | 虚拟文件系统(VFS) | 7 |
+| [`ebpf/`](./ebpf/) | eBPF(整体架构、指令集、验证器、`bpf()` 系统调用、map、运行时与 JIT 框架、tracing、网络钩子、cgroup 与 LSM、bpffs/token/迭代器、struct_ops) | 11 |
 | [`sync/`](./sync/) | 并发同步(锁、RCU、工作队列、等待队列、完成量/信号量、读写锁、seqlock、futex、原子与内存屏障、per-CPU 同步、ww_mutex、membarrier) | 12 |
 | [`driver/`](./driver/) | 设备驱动(设备模型、探测、sysfs、platform、设备树、ACPI、电源管理、字符设备) | 9 |
 | [`net/`](./net/) | 网络(协议栈整体、sk_buff、网络设备、收发路径、socket、netlink、IP、路由、邻居、TCP、拥塞控制、UDP、tc、netfilter、XDP) | 15 |
@@ -98,6 +99,22 @@
 | 32 | [vfs/32-vfs-namei.md](./vfs/32-vfs-namei.md) | VFS 路径查找(getname、nameidata、path_init、link_path_walk/walk_component、lookup_fast/lookup_slow、RCU-walk 与 ref-walk 切换、跨越挂载点与 `..`、符号链接与魔法链接、inode_permission/ACL、path_lookupat/filename_lookup、open 最后一步 open_last_lookups/lookup_open/do_open、start_dirop/start_creating) | `fs/namei.c`、`fs/dcache.c`、`fs/namespace.c`、`fs/open.c`、`fs/internal.h`、`include/linux/namei.h`、`include/linux/dcache.h`、`include/linux/fs.h` |
 | 33 | [vfs/33-vfs-mount.md](./vfs/33-vfs-mount.md) | VFS 挂载树与挂载命名空间(vfsmount/mount/mnt_namespace/mountpoint、mount_lock 与 namespace_sem、mount(2) 全链路 path_mount/do_new_mount/fc_mount/do_add_mount/attach_recursive_mnt、bind/move/传播类型/remount、umount(2) 与 umount_tree/mntput/cleanup_mnt、mnt_want_write 与 WRITE_HOLD、fsopen/fsmount/move_mount/open_tree 新 API、匿名命名空间、copy_mnt_ns/pivot_root) | `fs/namespace.c`、`fs/mount.h`、`fs/pnode.c`、`fs/super.c`、`fs/fs_context.c`、`include/linux/mount.h`、`include/linux/ns_common.h`、`include/linux/fs_pin.h` |
 
+### eBPF(`ebpf/`)
+
+| 序号 | 文档 | 主题 | 关键源码 |
+| ---- | ---- | ---- | -------- |
+| 00 | [ebpf/00-ebpf-overview.md](./ebpf/00-ebpf-overview.md) | eBPF 整体架构(五类核心对象 prog/map/link/BTF/token、三十余种程序类型的 ops 分布、从 `bpf()` 到 `bpf_prog_run()` 的主链路、`kernel/bpf/` 目录地图、权限模型与 Kconfig) | `kernel/bpf/syscall.c`、`kernel/bpf/core.c`、`kernel/bpf/verifier.c`、`include/linux/bpf.h`、`include/linux/bpf_types.h`、`include/linux/filter.h` |
+| 01 | [ebpf/01-ebpf-instruction-set.md](./ebpf/01-ebpf-instruction-set.md) | 指令集与程序表示(`struct bpf_insn` 编码、寄存器模型、各类指令、`BPF_LD_IMM64` 伪值、helper/bpf-to-bpf/kfunc/tail call 调用形态、内部指令、`struct bpf_prog`/`bpf_prog_aux` 与硬限制) | `include/uapi/linux/bpf.h`、`include/uapi/linux/bpf_common.h`、`include/linux/filter.h`、`include/linux/bpf.h`、`kernel/bpf/core.c` |
+| 02 | [ebpf/02-ebpf-verifier.md](./ebpf/02-ebpf-verifier.md) | 验证器(`bpf_check()` 阶段表、`do_check()` 模拟执行、`bpf_reg_state`/tnum/cnum 范围、状态等价与剪枝、精度回溯、CFG/SCC/栈活跃性/常量折叠、helper 与 kfunc 参数校验、引用跟踪、日志与诊断、BTF/CO-RE、指令修复 pass) | `kernel/bpf/verifier.c`、`kernel/bpf/cfg.c`、`kernel/bpf/states.c`、`kernel/bpf/backtrack.c`、`kernel/bpf/fixups.c`、`kernel/bpf/liveness.c`、`kernel/bpf/const_fold.c`、`kernel/bpf/log.c`、`kernel/bpf/diagnostics.c`、`kernel/bpf/check_btf.c`、`kernel/bpf/cnum.c`、`kernel/bpf/btf.c`、`include/linux/bpf_verifier.h` |
+| 03 | [ebpf/03-ebpf-syscall.md](./ebpf/03-ebpf-syscall.md) | `bpf()` 系统调用与对象生命周期(`SYSCALL_DEFINE5` 与 `BPF_COMMON_ATTRS`、命令分组、`bpf_prog_load()` 全链路、引用计数与释放、link 两阶段提交、`link_create()` 分发、权限/token/签名) | `kernel/bpf/syscall.c`、`kernel/bpf/token.c`、`kernel/bpf/core.c`、`include/uapi/linux/bpf.h`、`include/linux/bpf.h` |
+| 04 | [ebpf/04-ebpf-maps.md](./ebpf/04-ebpf-maps.md) | map 子系统(`struct bpf_map`/`bpf_map_ops`、`map_create_alloc()`、系统调用与 BPF 两条访问路径、`map_gen_lookup` 内联、哈希表/数组/ringbuf/local storage/`bpf_mem_alloc`、BTF 字段记录) | `kernel/bpf/syscall.c`、`kernel/bpf/hashtab.c`、`kernel/bpf/arraymap.c`、`kernel/bpf/ringbuf.c`、`kernel/bpf/bpf_local_storage.c`、`kernel/bpf/memalloc.c`、`kernel/bpf/map_in_map.c`、`include/linux/bpf.h`、`include/linux/bpf_types.h` |
+| 05 | [ebpf/05-ebpf-runtime.md](./ebpf/05-ebpf-runtime.md) | 解释器、JIT 框架与 tail call(`__bpf_prog_select_runtime()`、`___bpf_prog_run()` 256 项跳转表、镜像打包/RO-RX/盲化/kallsyms/计费、tail call 间接与直接 poke、dispatcher、网卡 offload、程序释放、递归保护) | `kernel/bpf/core.c`、`include/linux/filter.h`、`include/linux/bpf.h`、`kernel/bpf/dispatcher.c`、`kernel/bpf/offload.c` |
+| 06 | [ebpf/06-ebpf-tracing.md](./ebpf/06-ebpf-tracing.md) | tracing 与 trampoline(kprobe/uprobe/tracepoint/raw tracepoint/perf 程序类型、kprobe/uprobe multi、fentry/fexit/freplace 的 trampoline 镜像生成与换代、`bpf_run_ctx`、helper 与 ctx 访问) | `kernel/trace/bpf_trace.c`、`kernel/bpf/trampoline.c`、`kernel/bpf/syscall.c`、`kernel/trace/trace_kprobe.c`、`kernel/trace/trace_uprobe.c`、`kernel/events/core.c`、`include/linux/bpf.h` |
+| 07 | [ebpf/07-ebpf-network.md](./ebpf/07-ebpf-network.md) | eBPF 网络钩子(非 XDP):程序类型如何接入协议栈(`is_valid_access`/`convert_ctx_access`/`get_func_proto`、`__sk_buff` 字段转换、`cb[]`/`bpf_net_context`、tcx/netkit/sockmap/netfilter/netns 挂载接口、`bpf_prog_test_run_skb()`) | `net/core/filter.c`、`net/bpf/test_run.c`、`net/sched/cls_bpf.c`、`net/sched/act_bpf.c`、`net/core/lwt_bpf.c`、`net/core/flow_dissector.c`、`net/core/sock_reuseport.c`、`net/netfilter/nf_bpf_link.c`、`kernel/bpf/tcx.c`、`kernel/bpf/mprog.c`、`kernel/bpf/net_namespace.c` |
+| 08 | [ebpf/08-ebpf-cgroup-lsm.md](./ebpf/08-ebpf-cgroup-lsm.md) | cgroup 钩子与 BPF LSM(`struct cgroup_bpf`、effective 数组与继承、`bpf_prog_run_array_cg()` 与返回值约定、CGRP_STORAGE、`bpf_lsm_*` 空函数与 trampoline、`BPF_LSM_CGROUP` shim、`security_bpf_*` 反向管辖) | `kernel/bpf/cgroup.c`、`include/linux/bpf-cgroup-defs.h`、`include/linux/bpf-cgroup.h`、`kernel/bpf/bpf_lsm.c`、`kernel/bpf/bpf_lsm_proto.c`、`security/bpf/hooks.c`、`include/linux/bpf_lsm.h`、`include/linux/lsm_hook_defs.h` |
+| 09 | [ebpf/09-ebpf-bpffs-iter.md](./ebpf/09-ebpf-bpffs-iter.md) | bpffs、BPF token 与迭代器(挂载选项与委托、pin/get、`bpf_token_create()` 与 `bpf_token_capable()`、迭代器 target 注册/attach/`read()` 会话、`bpf_iter_*_new/next/destroy` kfunc) | `kernel/bpf/inode.c`、`kernel/bpf/token.c`、`kernel/bpf/bpf_iter.c`、`kernel/bpf/task_iter.c`、`kernel/bpf/cgroup_iter.c`、`kernel/bpf/map_iter.c`、`include/linux/bpf.h` |
+| 10 | [ebpf/10-ebpf-struct-ops.md](./ebpf/10-ebpf-struct-ops.md) | struct_ops(`struct bpf_struct_ops` 与 `register_bpf_struct_ops()`、`BPF_MAP_TYPE_STRUCT_OPS` 的创建与填充、`BPF_PROG_TYPE_STRUCT_OPS` 校验、跳板生成、link 模式与热更新、`tcp_congestion_ops` 实例) | `kernel/bpf/bpf_struct_ops.c`、`include/linux/bpf.h`、`net/ipv4/bpf_tcp_ca.c`、`drivers/hid/bpf/hid_bpf_struct_ops.c`、`kernel/bpf/verifier.c` |
+
 ### 并发同步(`sync/`)
 
 | 序号 | 文档 | 主题 | 关键源码 |
@@ -156,6 +173,7 @@
 | 架构 | 文档 | 主题 | 关键源码 |
 | ---- | ---- | ---- | -------- |
 | x86 | [arch/x86/00-boot.md](./arch/x86/00-boot.md) | x86 启动流程 | `arch/x86/boot/header.S`、`arch/x86/boot/compressed/head_64.S`、`arch/x86/kernel/head_64.S`、`arch/x86/kernel/setup.c` |
+| x86 | [arch/x86/01-bpf-jit.md](./arch/x86/01-bpf-jit.md) | x86-64 BPF JIT 与 trampoline 代码生成 | `arch/x86/net/bpf_jit_comp.c`、`arch/x86/net/bpf_timed_may_goto.S`、`kernel/bpf/core.c`、`include/linux/filter.h` |
 | arm64 | [arch/arm64/00-boot.md](./arch/arm64/00-boot.md) | arm64 启动流程 | `arch/arm64/kernel/head.S`、`arch/arm64/kernel/pi/map_kernel.c`、`arch/arm64/kernel/setup.c`、`arch/arm64/mm/mmu.c` |
 | arm | [arch/arm/00-boot.md](./arch/arm/00-boot.md) | 32 位 ARM 启动流程 | `arch/arm/boot/compressed/head.S`、`arch/arm/kernel/head.S`、`arch/arm/kernel/head-common.S`、`arch/arm/mm/mmu.c` |
 | riscv | [arch/riscv/00-boot.md](./arch/riscv/00-boot.md) | riscv 启动流程 | `arch/riscv/kernel/head.S`、`arch/riscv/mm/init.c`、`arch/riscv/kernel/setup.c`、`arch/riscv/kernel/smpboot.c` |
