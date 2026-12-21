@@ -18,6 +18,7 @@
 | [`syscall/`](./syscall/) | 系统调用与用户态/内核态 | 2 |
 | [`memory/`](./memory/) | 内存管理 | 19 |
 | [`vfs/`](./vfs/) | 虚拟文件系统(VFS) | 7 |
+| [`fs/`](./fs/) | 文件系统子系统(fs/ 整体、exec/binfmt、pipe/splice、eventpoll、AIO、JBD2、ext4、XFS、Btrfs、F2FS、overlayfs、FUSE、netfs/iomap、quota、伪文件系统、其他文件系统家族) | 16 |
 | [`ebpf/`](./ebpf/) | eBPF(整体架构、指令集、验证器、`bpf()` 系统调用、map、运行时与 JIT 框架、tracing、网络钩子、cgroup 与 LSM、bpffs/token/迭代器、struct_ops) | 11 |
 | [`sync/`](./sync/) | 并发同步(锁、RCU、工作队列、等待队列、完成量/信号量、读写锁、seqlock、futex、原子与内存屏障、per-CPU 同步、ww_mutex、membarrier) | 12 |
 | [`driver/`](./driver/) | 设备驱动(设备模型、探测、sysfs、platform、设备树、ACPI、电源管理、字符设备) | 9 |
@@ -106,6 +107,27 @@
 | 31 | [vfs/31-vfs-superblock.md](./vfs/31-vfs-superblock.md) | VFS super_block(struct super_block 字段与 s_active/s_passive 双引用计数、SB_BORN/DYING/DEAD 生命周期、file_system_type 注册、fs_context、sget_fc 查找或新建、get_tree_bdev/nodev/single/keyed、vfs_get_tree、deactivate_super/kill_sb/generic_shutdown_super、remount/sync/freeze) | `fs/super.c`、`fs/filesystems.c`、`fs/fs_context.c`、`fs/sync.c`、`include/linux/fs/super_types.h`、`include/linux/fs.h`、`include/linux/fs_context.h` |
 | 32 | [vfs/32-vfs-namei.md](./vfs/32-vfs-namei.md) | VFS 路径查找(getname、nameidata、path_init、link_path_walk/walk_component、lookup_fast/lookup_slow、RCU-walk 与 ref-walk 切换、跨越挂载点与 `..`、符号链接与魔法链接、inode_permission/ACL、path_lookupat/filename_lookup、open 最后一步 open_last_lookups/lookup_open/do_open、start_dirop/start_creating) | `fs/namei.c`、`fs/dcache.c`、`fs/namespace.c`、`fs/open.c`、`fs/internal.h`、`include/linux/namei.h`、`include/linux/dcache.h`、`include/linux/fs.h` |
 | 33 | [vfs/33-vfs-mount.md](./vfs/33-vfs-mount.md) | VFS 挂载树与挂载命名空间(vfsmount/mount/mnt_namespace/mountpoint、mount_lock 与 namespace_sem、mount(2) 全链路 path_mount/do_new_mount/fc_mount/do_add_mount/attach_recursive_mnt、bind/move/传播类型/remount、umount(2) 与 umount_tree/mntput/cleanup_mnt、mnt_want_write 与 WRITE_HOLD、fsopen/fsmount/move_mount/open_tree 新 API、匿名命名空间、copy_mnt_ns/pivot_root) | `fs/namespace.c`、`fs/mount.h`、`fs/pnode.c`、`fs/super.c`、`fs/fs_context.c`、`include/linux/mount.h`、`include/linux/ns_common.h`、`include/linux/fs_pin.h` |
+
+### 文件系统(`fs/`)
+
+| 序号 | 文档 | 主题 | 关键源码 |
+| ---- | ---- | ---- | -------- |
+| 00 | [fs/00-fs-overview.md](./fs/00-fs-overview.md) | 文件系统子系统整体架构(fs/ 目录地图、分层、注册/挂载、初始化顺序、Kconfig) | `fs/filesystems.c`、`fs/super.c`、`fs/libfs.c`、`fs/Makefile`、`fs/Kconfig` |
+| 01 | [fs/01-fs-exec-binfmt.md](./fs/01-fs-exec-binfmt.md) | exec 与 binfmt(execve 主链路、search_binary_handler、ELF 加载、脚本/binfmt_misc、coredump) | `fs/exec.c`、`fs/binfmt_elf.c`、`fs/binfmt_script.c`、`fs/binfmt_misc.c`、`fs/binfmt_misc_bpf.c`、`fs/coredump.c`、`include/linux/binfmts.h` |
+| 02 | [fs/02-fs-pipe-splice.md](./fs/02-fs-pipe-splice.md) | 管道与 splice(pipe_inode_info/pipe_buffer、读写合并、FIFO、splice/vmsplice/tee、watch_queue) | `fs/pipe.c`、`fs/splice.c`、`include/linux/pipe_fs_i.h` |
+| 03 | [fs/03-fs-eventpoll.md](./fs/03-fs-eventpoll.md) | eventpoll(eventpoll/epitem/eppoll_entry、ep_insert、ep_poll、LT/ET、select/poll) | `fs/eventpoll.c`、`fs/select.c`、`include/linux/poll.h` |
+| 04 | [fs/04-fs-aio.md](./fs/04-fs-aio.md) | 传统 AIO(kioctx/aio_kiocb、io_submit、完成环、io_getevents、aio_poll) | `fs/aio.c`、`include/linux/fs.h`、`include/uapi/linux/aio_abi.h` |
+| 05 | [fs/05-fs-jbd2.md](./fs/05-fs-jbd2.md) | JBD2(journal_t/transaction_s/handle_t、事务状态机、提交、检查点、恢复) | `fs/jbd2/journal.c`、`fs/jbd2/transaction.c`、`fs/jbd2/commit.c`、`fs/jbd2/checkpoint.c`、`fs/jbd2/recovery.c`、`include/linux/jbd2.h` |
+| 06 | [fs/06-fs-ext4.md](./fs/06-fs-ext4.md) | ext4(extent 树、extent status tree、延迟分配、writepages、mballoc、JBD2 集成) | `fs/ext4/super.c`、`fs/ext4/inode.c`、`fs/ext4/extents.c`、`fs/ext4/mballoc.c`、`fs/ext4/extents_status.c`、`fs/ext4/page-io.c` |
+| 07 | [fs/07-fs-xfs.md](./fs/07-fs-xfs.md) | XFS(AG、BMBT、iomap 写路径、xfs_map_blocks、事务/延迟操作、DAX/zoned) | `fs/xfs/xfs_super.c`、`fs/xfs/xfs_file.c`、`fs/xfs/xfs_aops.c`、`fs/xfs/xfs_iomap.c`、`fs/xfs/xfs_trans.c` |
+| 08 | [fs/08-fs-btrfs.md](./fs/08-fs-btrfs.md) | Btrfs(CoW B+tree、open_ctree、btrfs_cow_block、事务、校验和、多设备、子卷) | `fs/btrfs/disk-io.c`、`fs/btrfs/ctree.c`、`fs/btrfs/file.c`、`fs/btrfs/transaction.c`、`fs/btrfs/volumes.c`、`fs/btrfs/bio.c` |
+| 09 | [fs/09-fs-f2fs.md](./fs/09-fs-f2fs.md) | F2FS(LFS segment、NAT/SIT、checkpoint、GC、node 管理) | `fs/f2fs/super.c`、`fs/f2fs/data.c`、`fs/f2fs/node.c`、`fs/f2fs/segment.c`、`fs/f2fs/gc.c`、`fs/f2fs/checkpoint.c` |
+| 10 | [fs/10-fs-overlayfs.md](./fs/10-fs-overlayfs.md) | overlayfs(层合并、copy-up、whiteout、redirect_dir/index/metacopy) | `fs/overlayfs/super.c`、`fs/overlayfs/namei.c`、`fs/overlayfs/copy_up.c`、`fs/overlayfs/dir.c`、`fs/overlayfs/readdir.c` |
+| 11 | [fs/11-fs-fuse.md](./fs/11-fs-fuse.md) | FUSE(fuse_conn/iqueue、/dev/fuse 请求-应答、__fuse_simple_request、写回缓存、splice、virtiofs) | `fs/fuse/dev.c`、`fs/fuse/req.c`、`fs/fuse/inode.c`、`fs/fuse/file.c`、`fs/fuse/fuse_i.h` |
+| 12 | [fs/12-fs-netfs-iomap.md](./fs/12-fs-netfs-iomap.md) | netfs 与 iomap(netfs_io_request/subrequest、多 stream 写回、iomap_iter、缓冲/DIO/seek/swapfile) | `fs/netfs/`、`include/linux/netfs.h`、`fs/iomap/`、`include/linux/iomap.h` |
+| 13 | [fs/13-fs-quota.md](./fs/13-fs-quota.md) | 磁盘配额(dquot/mem_dqinfo、quotactl、dqget/dqput、空间记账、写回) | `fs/quota/dquot.c`、`fs/quota/quota.c`、`include/linux/quota.h` |
+| 14 | [fs/14-fs-pseudo-filesystems.md](./fs/14-fs-pseudo-filesystems.md) | 伪文件系统(proc、debugfs、tracefs、configfs、pstore、nsfs/pidfs、tmpfs 等) | `fs/proc/`、`fs/debugfs/`、`fs/tracefs/`、`fs/configfs/`、`fs/pstore/`、`fs/nsfs.c`、`fs/pidfs.c`、`mm/shmem.c` |
+| 15 | [fs/15-fs-misc-filesystems.md](./fs/15-fs-misc-filesystems.md) | 其他文件系统家族(FAT/exFAT/NTFS3、JFFS2/UBIFS、squashfs/erofs、GFS2/OCFS2、NFS/Ceph/AFS/9p/SMB) | `fs/fat/`、`fs/exfat/`、`fs/ntfs3/`、`fs/jffs2/`、`fs/ubifs/`、`fs/squashfs/`、`fs/erofs/`、`fs/nfs/`、`fs/ceph/`、`fs/9p/`、`fs/smb/` |
 
 ### eBPF(`ebpf/`)
 
